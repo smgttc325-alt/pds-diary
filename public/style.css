@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  line-height: 1.6;
+  color: #1d2733;
+  background: #f6f7f9;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  word-break: keep-all;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 1px solid #c98a00;
+  border-radius: 0.5rem;
+  background: #fff6dd;
+  font-weight: 700;
+}

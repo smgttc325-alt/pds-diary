@@ -1,0 +1,12 @@
+{
+  "name": "pds-diary",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
