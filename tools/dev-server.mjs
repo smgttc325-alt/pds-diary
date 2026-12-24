@@ -1,26 +1,12 @@
 // Local server: same API code as the deployment, always on the TEST database.
 import http from 'node:http';
-import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { useTestDatabase } from './test-env.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const envFile = path.join(root, '.env.local');
-if (existsSync(envFile)) process.loadEnvFile(envFile);
-
-const target = (value) => {
-  const url = new URL(value);
-  return `${url.hostname.replace('-pooler', '')}:${url.port || 5432}${url.pathname}`;
-};
-const real = process.env.DATABASE_URL;
-const test = process.env.TEST_DATABASE_URL;
-if (real && test && target(real) === target(test)) {
-  console.error('TEST_DATABASE_URL points at the real database. Refusing to start.');
-  process.exit(1);
-}
-if (test) process.env.DATABASE_URL = test;
-else delete process.env.DATABASE_URL;
+useTestDatabase();
 
 const { handle } = await import('../lib/app.js');
 const publicDir = path.join(root, 'public');

@@ -1,0 +1,462 @@
+{
+  "schema": "pds-schema",
+  "version": 2,
+  "database": "PostgreSQL",
+  "conventions": {
+    "timezone": "Asia/Seoul",
+    "date": "date 형. YYYY-MM-DD 글자로 주고받는 서울 달력 날짜",
+    "timestamp": "timestamptz(3)으로 저장하고 API는 +09:00이 붙은 문자열로 준다",
+    "duration": "분 단위 정수. 컬럼 이름이 _minutes로 끝난다",
+    "today": "(now() AT TIME ZONE 'Asia/Seoul')::date",
+    "priority": {
+      "1": "낮음",
+      "2": "보통",
+      "3": "높음"
+    },
+    "deletion": "행을 지우지 않고 deleted_at을 채운다"
+  },
+  "relationships": [
+    {
+      "from": "plan_revisions.plan_id",
+      "to": "plans.id",
+      "type": "N:1"
+    },
+    {
+      "from": "todos.plan_id",
+      "to": "plans.id",
+      "type": "N:1"
+    },
+    {
+      "from": "todo_tags.todo_id",
+      "to": "todos.id",
+      "type": "N:1"
+    },
+    {
+      "from": "executions.todo_id",
+      "to": "todos.id",
+      "type": "N:1"
+    },
+    {
+      "from": "completions.todo_id",
+      "to": "todos.id",
+      "type": "N:1"
+    },
+    {
+      "from": "reviews.plan_id",
+      "to": "plans.id",
+      "type": "N:1"
+    },
+    {
+      "from": "plans.source_review_id",
+      "to": "reviews.id",
+      "type": "N:1"
+    },
+    {
+      "from": "plan_revisions.source_review_id",
+      "to": "reviews.id",
+      "type": "N:1"
+    }
+  ],
+  "aggregates": {
+    "note": "집계는 저장하지 않고 기록에서 계산한다. 대상이 없으면 0이다",
+    "target_todos": "todos.plan_id = 계획 AND todos.deleted_at IS NULL",
+    "planned_count": "대상 할 일의 수",
+    "completed_count": "대상 할 일 중 reopened_at이 NULL인 completions가 있는 수",
+    "overdue_count": "대상 할 일 중 완료가 아니고 due_date < today인 수. due_date가 NULL이면 세지 않는다",
+    "blocked_count": "대상 할 일 중 blocker_reason이 있고 삭제되지 않은 executions가 1건 이상인 할 일의 수",
+    "estimated_minutes": "대상 할 일의 estimated_minutes 합계",
+    "actual_minutes": "대상 할 일의 삭제되지 않은 executions의 actual_minutes 합계",
+    "difference_minutes": "actual_minutes - estimated_minutes"
+  },
+  "tables": {
+    "plans": {
+      "description": "계획의 현재 값",
+      "columns": {
+        "id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "고유 번호. 바뀌지 않는다"
+        },
+        "title": {
+          "type": "text",
+          "nullable": false,
+          "description": "계획 제목"
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": false,
+          "description": "시작일"
+        },
+        "end_date": {
+          "type": "date",
+          "nullable": false,
+          "description": "종료일 (시작일 이후)"
+        },
+        "priority": {
+          "type": "smallint",
+          "nullable": false,
+          "description": "우선순위: 3 높음, 2 보통, 1 낮음"
+        },
+        "success_criteria": {
+          "type": "text",
+          "nullable": false,
+          "description": "성공 기준"
+        },
+        "estimated_minutes": {
+          "type": "integer",
+          "nullable": false,
+          "unit": "minute",
+          "description": "계획의 예상 시간. 참고용이며 회고의 예상 시간은 할 일의 합계를 쓴다"
+        },
+        "current_revision_no": {
+          "type": "integer",
+          "nullable": false,
+          "description": "현재 판 번호"
+        },
+        "source_review_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "이 계획에 반영한 회고"
+        },
+        "idempotency_key": {
+          "type": "uuid",
+          "nullable": false,
+          "description": "같은 요청을 두 번 저장하지 않게 하는 값"
+        },
+        "created_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "처음 저장한 시각"
+        },
+        "updated_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "마지막으로 고친 시각"
+        },
+        "deleted_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": true,
+          "description": "삭제 표시한 시각. NULL이면 삭제되지 않음"
+        }
+      },
+      "constraints": {
+        "plans_idempotency_key_key": "UNIQUE (idempotency_key)",
+        "plans_pkey": "PRIMARY KEY (id)",
+        "plans_source_review_id_fkey": "FOREIGN KEY (source_review_id) REFERENCES reviews(id)",
+        "plans_current_revision_no_check": "CHECK ((current_revision_no >= 1))",
+        "plans_estimated_minutes_check": "CHECK (((estimated_minutes >= 1) AND (estimated_minutes <= 100000)))",
+        "plans_period_check": "CHECK ((end_date >= start_date))",
+        "plans_priority_check": "CHECK ((priority = ANY (ARRAY[1, 2, 3])))",
+        "plans_success_criteria_check": "CHECK (((btrim(success_criteria) <> ''::text) AND (char_length(success_criteria) <= 1000)))",
+        "plans_title_check": "CHECK (((btrim(title) <> ''::text) AND (char_length(title) <= 200)))"
+      },
+      "indexes": {},
+      "triggers": {}
+    },
+    "plan_revisions": {
+      "description": "계획의 판마다 남긴 값 전체. 1판이 최초 계획이며, 추가만 하고 고치거나 지우지 않는다",
+      "columns": {
+        "id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "고유 번호. 바뀌지 않는다"
+        },
+        "plan_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "어느 계획의 판인지"
+        },
+        "revision_no": {
+          "type": "integer",
+          "nullable": false,
+          "description": "판 번호. 1부터"
+        },
+        "title": {
+          "type": "text",
+          "nullable": false,
+          "description": "계획 제목"
+        },
+        "start_date": {
+          "type": "date",
+          "nullable": false,
+          "description": "시작일"
+        },
+        "end_date": {
+          "type": "date",
+          "nullable": false,
+          "description": "종료일 (시작일 이후)"
+        },
+        "priority": {
+          "type": "smallint",
+          "nullable": false,
+          "description": "우선순위: 3 높음, 2 보통, 1 낮음"
+        },
+        "success_criteria": {
+          "type": "text",
+          "nullable": false,
+          "description": "성공 기준"
+        },
+        "estimated_minutes": {
+          "type": "integer",
+          "nullable": false,
+          "unit": "minute",
+          "description": "계획의 예상 시간. 참고용이며 회고의 예상 시간은 할 일의 합계를 쓴다"
+        },
+        "source_review_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "이 계획에 반영한 회고"
+        },
+        "reason": {
+          "type": "text",
+          "nullable": true,
+          "description": "수정 이유. 1판은 NULL"
+        },
+        "created_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "이 판을 저장한 시각"
+        }
+      },
+      "constraints": {
+        "plan_revisions_plan_id_revision_no_key": "UNIQUE (plan_id, revision_no)",
+        "plan_revisions_pkey": "PRIMARY KEY (id)",
+        "plan_revisions_plan_id_fkey": "FOREIGN KEY (plan_id) REFERENCES plans(id)",
+        "plan_revisions_source_review_id_fkey": "FOREIGN KEY (source_review_id) REFERENCES reviews(id)",
+        "plan_revisions_estimated_minutes_check": "CHECK (((estimated_minutes >= 1) AND (estimated_minutes <= 100000)))",
+        "plan_revisions_period_check": "CHECK ((end_date >= start_date))",
+        "plan_revisions_priority_check": "CHECK ((priority = ANY (ARRAY[1, 2, 3])))",
+        "plan_revisions_reason_check": "CHECK ((((revision_no = 1) AND (reason IS NULL)) OR ((revision_no > 1) AND (reason IS NOT NULL) AND (btrim(reason) <> ''::text) AND (char_length(reason) <= 500))))"
+      },
+      "indexes": {},
+      "triggers": {
+        "plan_revisions_append_only": "CREATE TRIGGER plan_revisions_append_only BEFORE DELETE OR UPDATE ON public.plan_revisions FOR EACH ROW EXECUTE FUNCTION reject_plan_revision_change()"
+      }
+    },
+    "todos": {
+      "description": "계획에 속한 할 일",
+      "columns": {
+        "id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "고유 번호. 바뀌지 않는다"
+        },
+        "plan_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "속한 계획"
+        },
+        "title": {
+          "type": "text",
+          "nullable": false,
+          "description": "할 일 제목"
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": true,
+          "description": "마감일. 없으면 NULL"
+        },
+        "priority": {
+          "type": "smallint",
+          "nullable": false,
+          "description": "우선순위: 3 높음, 2 보통, 1 낮음"
+        },
+        "estimated_minutes": {
+          "type": "integer",
+          "nullable": false,
+          "unit": "minute",
+          "description": "예상 시간"
+        },
+        "idempotency_key": {
+          "type": "uuid",
+          "nullable": false,
+          "description": "같은 요청을 두 번 저장하지 않게 하는 값"
+        },
+        "created_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "처음 저장한 시각"
+        },
+        "updated_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "마지막으로 고친 시각"
+        },
+        "deleted_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": true,
+          "description": "삭제 표시한 시각. NULL이면 삭제되지 않음"
+        }
+      },
+      "constraints": {
+        "todos_idempotency_key_key": "UNIQUE (idempotency_key)",
+        "todos_pkey": "PRIMARY KEY (id)",
+        "todos_plan_id_fkey": "FOREIGN KEY (plan_id) REFERENCES plans(id)",
+        "todos_estimated_minutes_check": "CHECK (((estimated_minutes >= 1) AND (estimated_minutes <= 100000)))",
+        "todos_priority_check": "CHECK ((priority = ANY (ARRAY[1, 2, 3])))",
+        "todos_title_check": "CHECK (((btrim(title) <> ''::text) AND (char_length(title) <= 200)))"
+      },
+      "indexes": {
+        "todos_plan_id_idx": "CREATE INDEX todos_plan_id_idx ON public.todos USING btree (plan_id)"
+      },
+      "triggers": {}
+    },
+    "todo_tags": {
+      "description": "할 일의 태그",
+      "columns": {
+        "todo_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "태그가 붙은 할 일"
+        },
+        "tag": {
+          "type": "text",
+          "nullable": false,
+          "description": "태그. 앞뒤 공백 없음"
+        }
+      },
+      "constraints": {
+        "todo_tags_todo_id_tag_key": "UNIQUE (todo_id, tag)",
+        "todo_tags_todo_id_fkey": "FOREIGN KEY (todo_id) REFERENCES todos(id)",
+        "todo_tags_tag_check": "CHECK (((tag = btrim(tag)) AND (tag <> ''::text) AND (char_length(tag) <= 30)))"
+      },
+      "indexes": {},
+      "triggers": {}
+    },
+    "executions": {
+      "description": "실제로 일한 기록. 할 일 하나에 여러 건이 붙을 수 있다",
+      "columns": {
+        "id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "고유 번호. 바뀌지 않는다"
+        },
+        "todo_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "어느 할 일을 했는지"
+        },
+        "started_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "시작 시각"
+        },
+        "ended_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "종료 시각"
+        },
+        "actual_minutes": {
+          "type": "integer",
+          "nullable": false,
+          "unit": "minute",
+          "description": "실제 소요 시간. 쉰 시간을 뺀 값"
+        },
+        "blocker_reason": {
+          "type": "text",
+          "nullable": true,
+          "description": "막힘 사유. 없으면 NULL"
+        },
+        "idempotency_key": {
+          "type": "uuid",
+          "nullable": false,
+          "description": "같은 요청을 두 번 저장하지 않게 하는 값"
+        },
+        "created_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "처음 저장한 시각"
+        },
+        "deleted_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": true,
+          "description": "삭제 표시한 시각. NULL이면 삭제되지 않음"
+        }
+      },
+      "constraints": {
+        "executions_idempotency_key_key": "UNIQUE (idempotency_key)",
+        "executions_pkey": "PRIMARY KEY (id)",
+        "executions_todo_id_fkey": "FOREIGN KEY (todo_id) REFERENCES todos(id)",
+        "executions_actual_minutes_check": "CHECK (((actual_minutes >= 1) AND (((actual_minutes)::double precision * '00:01:00'::interval) <= (ended_at - started_at))))",
+        "executions_blocker_reason_check": "CHECK (((btrim(blocker_reason) <> ''::text) AND (char_length(blocker_reason) <= 500)))",
+        "executions_time_order_check": "CHECK ((ended_at > started_at))"
+      },
+      "indexes": {
+        "executions_todo_id_idx": "CREATE INDEX executions_todo_id_idx ON public.executions USING btree (todo_id)"
+      },
+      "triggers": {}
+    },
+    "completions": {
+      "description": "완료 기록. 취소되지 않은 기록이 있으면 완료 상태다",
+      "columns": {
+        "id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "고유 번호. 바뀌지 않는다"
+        },
+        "todo_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "완료한 할 일"
+        },
+        "completed_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "완료 시각"
+        },
+        "reopened_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": true,
+          "description": "완료를 취소한 시각. NULL이면 완료 상태"
+        },
+        "idempotency_key": {
+          "type": "uuid",
+          "nullable": false,
+          "description": "같은 요청을 두 번 저장하지 않게 하는 값"
+        }
+      },
+      "constraints": {
+        "completions_idempotency_key_key": "UNIQUE (idempotency_key)",
+        "completions_pkey": "PRIMARY KEY (id)",
+        "completions_todo_id_fkey": "FOREIGN KEY (todo_id) REFERENCES todos(id)",
+        "completions_time_order_check": "CHECK ((reopened_at >= completed_at))"
+      },
+      "indexes": {
+        "completions_one_active_per_todo": "CREATE UNIQUE INDEX completions_one_active_per_todo ON public.completions USING btree (todo_id) WHERE (reopened_at IS NULL)"
+      },
+      "triggers": {}
+    },
+    "reviews": {
+      "description": "계획 하나를 돌아본 회고. 집계 숫자는 저장하지 않는다",
+      "columns": {
+        "id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "고유 번호. 바뀌지 않는다"
+        },
+        "plan_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "돌아본 계획"
+        },
+        "improvement": {
+          "type": "text",
+          "nullable": false,
+          "description": "다음 계획에 반영할 개선점 한 줄"
+        },
+        "created_at": {
+          "type": "timestamp(3) with time zone",
+          "nullable": false,
+          "description": "처음 저장한 시각"
+        }
+      },
+      "constraints": {
+        "reviews_pkey": "PRIMARY KEY (id)",
+        "reviews_plan_id_fkey": "FOREIGN KEY (plan_id) REFERENCES plans(id)",
+        "reviews_improvement_check": "CHECK (((btrim(improvement) <> ''::text) AND (char_length(improvement) <= 300)))"
+      },
+      "indexes": {},
+      "triggers": {}
+    }
+  }
+}

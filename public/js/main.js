@@ -1,15 +1,37 @@
-const status = document.getElementById('status');
+import { h } from './dom.js';
+import { planDetail, planForm, planList } from './plans.js';
 
-try {
-  const response = await fetch('/api/health');
-  const body = await response.json();
-  if (response.ok) {
-    status.textContent = `데이터베이스에 연결되었습니다. 서울 기준 오늘은 ${body.today}입니다.`;
-  } else if (body.database === 'not_configured') {
-    status.textContent = '데이터베이스가 아직 연결되지 않았습니다.';
-  } else {
-    status.textContent = '데이터베이스에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+const view = document.getElementById('view');
+const routes = [
+  [/^#?\/?$/, planList],
+  [/^#\/plans\/new$/, () => planForm()],
+  [/^#\/plans\/(\d+)$/, planDetail],
+  [/^#\/plans\/(\d+)\/edit$/, planForm],
+];
+
+let latest = 0;
+
+async function show() {
+  const turn = ++latest;
+  view.setAttribute('aria-busy', 'true');
+  let content;
+  try {
+    const route = routes.find(([pattern]) => pattern.test(location.hash));
+    if (!route) throw new Error('없는 화면입니다.');
+    content = await route[1](...(route[0].exec(location.hash)?.slice(1) ?? []));
+  } catch (error) {
+    content = [
+      h('p', { class: 'error', role: 'alert' }, error.message),
+      h('button', { type: 'button', class: 'button', onclick: show }, '다시 시도'), ' ',
+      h('a', { href: '#/' }, '계획 목록으로'),
+    ];
   }
-} catch {
-  status.textContent = '서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.';
+  // A slower answer for a screen the person has already left is dropped.
+  if (turn !== latest) return;
+  view.replaceChildren(...content);
+  view.removeAttribute('aria-busy');
+  scrollTo(0, 0);
 }
+
+addEventListener('hashchange', show);
+show();

@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node tools/dev-server.mjs"
+    "dev": "node tools/dev-server.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "migrate:test": "node tools/migrate.mjs --test",
+    "vercel-build": "node tools/migrate.mjs --deploy"
   },
   "dependencies": {
     "pg": "^8.23.1"
