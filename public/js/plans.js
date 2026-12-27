@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { h } from './dom.js';
 import { dateInput, durationField, field, priorityField, savingForm, totalMinutes } from './form.js';
-import { dateTime, minutes, period, PRIORITIES } from './format.js';
+import { dateTime, difference, minutes, period, PRIORITIES } from './format.js';
 import { todoSection } from './todos.js';
 
 // The plan values in display order: [label, how to show it].
@@ -21,7 +21,9 @@ export async function planList() {
   return [
     h('div', { class: 'heading' },
       h('h1', {}, '계획'),
-      h('a', { class: 'button primary', href: '#/plans/new' }, '새 계획')),
+      h('div', { class: 'end' },
+        h('a', { class: 'button', href: '#/reviews' }, '기간별 회고'),
+        h('a', { class: 'button primary', href: '#/plans/new' }, '새 계획'))),
     plans.length
       ? h('ul', { class: 'cards' }, plans.map((plan) => h('li', {},
         h('a', { class: 'card', href: `#/plans/${plan.id}` },
@@ -32,7 +34,8 @@ export async function planList() {
 }
 
 export async function planDetail(id, query) {
-  const [{ plan, revisions }, todos] = await Promise.all([api('GET', `/plans/${id}`), todoSection(id, query)]);
+  const [{ plan, revisions, source_review: source }, todos] = await Promise.all([api('GET', `/plans/${id}`), todoSection(id, query)]);
+  const carried = source && await carriedImprovement(plan, source);
   const message = h('p', { class: 'error', role: 'alert' });
   const remove = async (event) => {
     if (!confirm(`"${plan.title}" 계획을 삭제할까요? 목록에서 사라집니다.`)) return;
@@ -50,14 +53,32 @@ export async function planDetail(id, query) {
     h('p', {}, h('a', { href: '#/' }, '← 계획 목록')),
     h('h1', {}, plan.title),
     h('p', { class: 'meta' }, `계획 번호 ${plan.id} · ${plan.current_revision_no}판 · 마지막 저장 ${dateTime(plan.updated_at)}`),
+    ...(carried ? [carried] : []),
     valueList(plan),
     h('div', { class: 'actions' },
-      h('a', { class: 'button primary', href: `#/plans/${id}/edit` }, '계획 수정'),
+      h('a', { class: 'button primary', href: `#/plans/${id}/review` }, '회고 보기'),
+      h('a', { class: 'button', href: `#/plans/${id}/edit` }, '계획 수정'),
       h('button', { type: 'button', class: 'button danger', onclick: remove }, '삭제')),
     message,
     todos,
     history(revisions),
   ];
+}
+
+// The improvement this plan was made from, next to the values of the plan it came from.
+async function carriedImprovement(plan, source) {
+  const line = h('p', {}, '지난 회고에서 가져온 개선점: ', h('b', {}, source.improvement));
+  if (source.plan_deleted) return h('div', { class: 'improvement' }, line, h('p', { class: 'meta' }, '원래 계획은 삭제되었습니다.'));
+  const [{ plan: before }, { totals }] = await Promise.all([
+    api('GET', `/plans/${source.plan_id}`), api('GET', `/plans/${source.plan_id}/review`)]);
+  return h('div', { class: 'improvement' }, line,
+    h('p', {}, h('a', { href: `#/plans/${source.plan_id}/review` }, `원래 회고 보기: ${source.plan_title}`)),
+    h('p', { class: 'meta' },
+      `지난 결과: 할 일의 예상 합계 ${minutes(totals.estimated)}, 실제 합계 ${minutes(totals.actual)}, 차이 ${difference(totals.difference)}`),
+    h('table', {},
+      h('thead', {}, h('tr', {}, ['항목', '지난 계획', '이 계획'].map((name) => h('th', { scope: 'col' }, name)))),
+      h('tbody', {}, FIELDS.map(([label, show]) => h('tr', {},
+        h('th', { scope: 'row' }, label), h('td', {}, show(before)), h('td', {}, show(plan)))))));
 }
 
 function history(revisions) {
@@ -81,13 +102,17 @@ function history(revisions) {
     h('ol', {}, items));
 }
 
-export async function planForm(id) {
+// source is the improvement a new plan starts from: its number, the way back, and a box that shows it.
+export async function planForm(id, source) {
   const plan = id ? (await api('GET', `/plans/${id}`)).plan : null;
   // Made once per form, so pressing save twice sends the same key.
   const key = crypto.randomUUID();
   return [
-    h('p', {}, h('a', { href: plan ? `#/plans/${id}` : '#/' }, plan ? '← 계획으로 돌아가기' : '← 계획 목록')),
-    h('h1', {}, plan ? '계획 수정' : '새 계획'),
+    source
+      ? h('p', {}, h('a', { href: source.back }, '← 회고로 돌아가기'))
+      : h('p', {}, h('a', { href: plan ? `#/plans/${id}` : '#/' }, plan ? '← 계획으로 돌아가기' : '← 계획 목록')),
+    h('h1', {}, plan ? '계획 수정' : source ? '다음 계획' : '새 계획'),
+    ...(source ? [source.box] : []),
     plan
       ? h('p', { class: 'meta' }, `저장하면 ${plan.current_revision_no + 1}판이 생기고, 최초 계획은 그대로 남습니다.`)
       : h('p', { class: 'meta' }, '기능을 시험하려면 제목을 "[시험]"으로 시작해 주세요.'),
@@ -111,7 +136,7 @@ export async function planForm(id) {
         priority: Number(values.priority),
         success_criteria: values.success_criteria,
         estimated_minutes: totalMinutes(values),
-        ...(plan ? { reason: values.reason, base_revision_no: plan.current_revision_no } : { idempotency_key: key }),
+        ...(plan ? { reason: values.reason, base_revision_no: plan.current_revision_no } : { idempotency_key: key, source_review_id: source?.id ?? null }),
       };
       const saved = plan ? await api('PUT', `/plans/${id}`, body) : await api('POST', '/plans', body);
       location.hash = `#/plans/${saved.plan.id}`;

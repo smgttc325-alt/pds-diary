@@ -135,3 +135,12 @@ input, select, textarea {
 /* As tall as a button: when the row wraps, 완료 취소 starts below the place where 완료 was. */
 .card .state { display: flex; align-items: center; min-height: 2.75rem; color: #245a34; font-weight: 700; }
 .reason { margin: 0.25rem 0; white-space: pre-wrap; }
+
+.period label:first-child { grid-column: auto; }
+.number { white-space: nowrap; }
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem; margin: 1rem 0; padding: 0; list-style: none; }
+.totals .card { height: 100%; }
+.totals strong { font-size: 1.15rem; color: var(--accent); }
+.improvement { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--accent); background: #fff; }
+.improvement p { margin: 0.25rem 0; }
+summary { cursor: pointer; }

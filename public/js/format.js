@@ -7,6 +7,12 @@ export function minutes(total) {
   return hours ? `${words} (${total}분)` : words;
 }
 
+// Actual minus estimated, with its sign and what it means.
+export function difference(total) {
+  if (total === 0) return '0분 · 예상과 같음';
+  return total > 0 ? `+${minutes(total)} · 예상보다 더 걸림` : `−${minutes(-total)} · 예상보다 덜 걸림`;
+}
+
 const seoulTime = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short',
 });

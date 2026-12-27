@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { planDetail, planForm, planList } from './plans.js';
 import { executionForm, todoRecords } from './records.js';
+import { evidence, nextPlanForm, planReview, reviewList } from './reviews.js';
 import { todoForm } from './todos.js';
 
 const view = document.getElementById('view');
@@ -8,8 +9,12 @@ const routes = [
   [/^#?\/?$/, planList],
   [/^#\/plans\/new$/, () => planForm()],
   [/^#\/plans\/(\d+)(\?.*)?$/, planDetail],
-  [/^#\/plans\/(\d+)\/edit$/, planForm],
+  [/^#\/plans\/(\d+)\/edit$/, (id) => planForm(id)],
   [/^#\/plans\/(\d+)\/todos\/new$/, (planId) => todoForm({ planId })],
+  [/^#\/reviews(\?.*)?$/, reviewList],
+  [/^#\/plans\/(\d+)\/review$/, planReview],
+  [/^#\/plans\/(\d+)\/review\/([a-z]+)$/, evidence],
+  [/^#\/plans\/(\d+)\/review\/next\/(\d+)$/, nextPlanForm],
   [/^#\/todos\/(\d+)$/, todoRecords],
   [/^#\/todos\/(\d+)\/executions\/new$/, executionForm],
   [/^#\/todos\/(\d+)\/edit$/, (todoId) => todoForm({ todoId })],
