@@ -1,12 +1,15 @@
 import { h } from './dom.js';
 import { planDetail, planForm, planList } from './plans.js';
+import { todoForm } from './todos.js';
 
 const view = document.getElementById('view');
 const routes = [
   [/^#?\/?$/, planList],
   [/^#\/plans\/new$/, () => planForm()],
-  [/^#\/plans\/(\d+)$/, planDetail],
+  [/^#\/plans\/(\d+)(\?.*)?$/, planDetail],
   [/^#\/plans\/(\d+)\/edit$/, planForm],
+  [/^#\/plans\/(\d+)\/todos\/new$/, (planId) => todoForm({ planId })],
+  [/^#\/todos\/(\d+)\/edit$/, (todoId) => todoForm({ todoId })],
 ];
 
 let latest = 0;

@@ -72,7 +72,7 @@ a { color: var(--accent); }
 
 .cards, .history ol { margin: 1rem 0; padding: 0; list-style: none; }
 .cards li + li, .history li + li { margin-top: 0.75rem; }
-.card, .history li, .empty {
+.card, .history li, .empty, .filters {
   display: block;
   padding: 1rem;
   border: 1px solid var(--line);
@@ -109,3 +109,28 @@ input, select, textarea {
 }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 @media (max-width: 24rem) { .pair { grid-template-columns: 1fr; } }
+
+.todos { margin-top: 2rem; }
+.heading h2 { margin: 0; }
+.filters input, .filters select { font-weight: 400; }
+.filters { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem; align-items: end; }
+.filters label { margin: 0; font-size: 0.9rem; }
+.filters label:first-child, .checks { grid-column: 1 / -1; }
+.checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+.checks .button { margin-left: auto; padding: 0.25rem 0.75rem; }
+.check { display: flex; gap: 0.4rem; align-items: center; }
+.check input { width: 1.15rem; height: 1.15rem; margin: 0; }
+
+.results { margin-top: 1rem; }
+.results[aria-busy] { opacity: 0.6; }
+.results:focus, .card:focus:not(a) { outline: none; }
+.todos .cards { margin-top: 0.5rem; }
+.title { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; }
+.card .badge { display: inline-block; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); font-size: 0.8rem; font-weight: 700; }
+.card .badge.done { border-color: #2c6e3f; background: #e8f4eb; color: #245a34; }
+.card .badge.warn { border-color: var(--danger); background: #fdeeee; color: var(--danger); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.25rem 0; padding: 0; list-style: none; }
+.cards .tags li { margin: 0; padding: 0 0.5rem; border-radius: 0.25rem; background: #e7edf4; font-size: 0.85rem; }
+.end { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+/* As tall as a button: when the row wraps, 완료 취소 starts below the place where 완료 was. */
+.card .state { display: flex; align-items: center; min-height: 2.75rem; color: #245a34; font-weight: 700; }
