@@ -1,25 +1,12 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { api, close, db, uuid } from './setup.mjs';
+import { api, close, db, newPlan, newTodo as add, todoInput as input, uuid } from './setup.mjs';
 import { TODAY } from '../lib/todos.js';
 
 after(close);
 
 const seoulDay = (offset) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' })
   .format(Date.now() + offset * 24 * 60 * 60 * 1000);
-const newPlan = async () => (await api('POST', '/api/plans', {
-  title: '[시험] 계획', start_date: '2026-12-24', end_date: '2026-12-26', priority: 3,
-  success_criteria: '끝', estimated_minutes: 300, idempotency_key: uuid(),
-})).body.plan;
-const input = (extra) => ({
-  title: '[시험] 할 일', due_date: '2027-01-05', priority: 2, estimated_minutes: 90,
-  tags: ['보안', 'web'], idempotency_key: uuid(), ...extra,
-});
-const add = async (plan, extra) => {
-  const { status, body } = await api('POST', `/api/plans/${plan.id}/todos`, input(extra));
-  assert.equal(status, 201, JSON.stringify(body));
-  return body.todo;
-};
 const list = async (plan, query = '') => (await api('GET', `/api/plans/${plan.id}/todos${query}`)).body;
 const titles = async (plan, query) => (await list(plan, query)).todos.map((t) => t.title);
 const complete = (todo, key = uuid()) => api('POST', `/api/todos/${todo.id}/complete`, { idempotency_key: key });

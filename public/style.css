@@ -134,3 +134,4 @@ input, select, textarea {
 .end { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
 /* As tall as a button: when the row wraps, 완료 취소 starts below the place where 완료 was. */
 .card .state { display: flex; align-items: center; min-height: 2.75rem; color: #245a34; font-weight: 700; }
+.reason { margin: 0.25rem 0; white-space: pre-wrap; }

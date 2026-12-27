@@ -15,6 +15,12 @@ export function dateTime(value) {
   return seoulTime.format(new Date(value));
 }
 
+// 2026-12-28 09:00 ~ 11:10, or both dates when the work passed midnight.
+export function timeRange(start, end) {
+  const [from, to] = [dateTime(start), dateTime(end)];
+  return `${from} ~ ${from.slice(0, 10) === to.slice(0, 10) ? to.slice(11) : to}`;
+}
+
 export function period(plan) {
   return plan.start_date === plan.end_date ? plan.start_date : `${plan.start_date} ~ ${plan.end_date}`;
 }

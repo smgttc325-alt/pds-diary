@@ -100,7 +100,7 @@ export async function planForm(id) {
       field('success_criteria', '성공 기준',
         h('textarea', { required: true, maxlength: 1000, rows: 3, value: plan?.success_criteria ?? '' }),
         '끝났는지 남이 봐도 알 수 있는 문장으로 적어 주세요. 예: "발표 자료 10쪽을 완성해 저장했다"'),
-      durationField(plan?.estimated_minutes),
+      durationField('예상 시간', plan?.estimated_minutes),
       plan && field('reason', '수정 이유', h('textarea', { required: true, maxlength: 500, rows: 2 }),
         '무엇 때문에 계획을 바꾸는지 적어 주세요. 이력에 남습니다.'),
     ], plan ? '새 판으로 저장' : '계획 저장', async (values) => {

@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import { h } from './dom.js';
-import { dateInput, durationField, field, priorityField, savingForm, totalMinutes } from './form.js';
+import { actionButton, dateInput, durationField, field, priorityField, savingForm, totalMinutes } from './form.js';
 import { dateTime, minutes, PRIORITIES } from './format.js';
 
 const SORTS = [['due', '마감일 빠른 순'], ['priority', '우선순위 높은 순'], ['created', '등록 순']];
@@ -89,42 +89,34 @@ function todoList({ total, todos, sort }, refresh) {
       h('b', {}, todos.length === total ? `할 일 ${total}건` : `할 일 ${total}건 중 ${todos.length}건`),
       ` · 정렬: ${sort.label}`),
     todos.length
-      ? h('ul', { class: 'cards' }, todos.map((todo) => todoItem(todo, refresh)))
+      ? h('ul', { class: 'cards' }, todos.map((todo) => todoItem(todo, { onDelete: refresh })))
       : h('p', { class: 'empty' }, '조건에 맞는 할 일이 없습니다.'),
   ];
 }
 
-function todoItem(first, refresh) {
+// onDelete runs after the todo is deleted, onChange after it is completed or undone.
+export function todoItem(first, { onDelete, onChange, recordsLink = true }) {
   const item = h('li', { class: 'card', tabindex: '-1' });
   const draw = (todo) => {
     // Made when the button is drawn, so pressing it twice sends the same key.
     const key = crypto.randomUUID();
     const message = h('p', { class: 'error', role: 'alert' });
-    const button = (label, style, action) => h('button', {
-      type: 'button',
-      class: `button ${style}`,
-      onclick: async (event) => {
-        const pressed = event.currentTarget;
-        pressed.disabled = true;
-        message.textContent = '';
-        try {
-          await action();
-        } catch (error) {
-          message.textContent = error.message;
-        }
-        pressed.disabled = false;
-      },
-    }, label);
+    const button = (label, style, action) => actionButton(label, style, message, action);
     // Redraws this todo where it is. If it left the list at once, a second click would hit the next todo.
     const send = (path, body) => async () => {
       draw((await api('POST', `/todos/${todo.id}/${path}`, body)).todo);
       item.focus({ preventScroll: true });
+      // Whatever now lies under the pointer ignores the second click of a double click.
+      const actions = item.querySelector('.actions');
+      actions.inert = true;
+      setTimeout(() => { actions.inert = false; }, 500);
+      await onChange?.();
     };
     const remove = async () => {
       if (!confirm(`"${todo.title}" 할 일을 삭제할까요? 목록과 회고에서 빠집니다.`)) return;
       await api('DELETE', `/todos/${todo.id}`);
       const list = item.closest('.results');
-      await refresh();
+      await onDelete();
       list?.focus({ preventScroll: true });
     };
     item.replaceChildren(
@@ -135,12 +127,14 @@ function todoItem(first, refresh) {
       h('p', { class: 'meta' },
         `${todo.due_date ? `마감 ${todo.due_date}` : '마감일 없음'} · 우선순위 ${PRIORITIES[todo.priority]} · 예상 ${minutes(todo.estimated_minutes)}`),
       ...(todo.tags.length ? [h('ul', { class: 'tags', 'aria-label': '태그' }, todo.tags.map((tag) => h('li', {}, tag)))] : []),
+      ...(todo.execution_count ? [h('p', { class: 'meta' }, `실행 기록 ${todo.execution_count}건 · 실제 ${minutes(todo.actual_minutes)}`)] : []),
       h('p', { class: 'meta' }, `할 일 번호 ${todo.id} · 등록 ${dateTime(todo.created_at)}`),
       // 완료 and 완료 취소 sit at opposite ends, so a double click cannot press both.
       h('div', { class: 'actions' },
         todo.done
           ? h('span', { class: 'state' }, `${dateTime(todo.completed_at)}에 완료`)
           : button('완료', 'primary', send('complete', { idempotency_key: key })),
+        recordsLink && h('a', { class: 'button', href: `#/todos/${todo.id}` }, '실행 기록'),
         h('div', { class: 'end' },
           todo.done && button('완료 취소', '', send('reopen', { completion_id: todo.completion_id })),
           h('a', { class: 'button', href: `#/todos/${todo.id}/edit` }, '수정'),
@@ -166,7 +160,7 @@ export async function todoForm({ planId, todoId }) {
       field('title', '제목', h('input', { type: 'text', required: true, maxlength: 200, value: todo?.title ?? '' })),
       field('due_date', '마감일', dateInput(todo?.due_date), '정하지 않았으면 비워 두세요. 마감일이 없는 할 일은 지연으로 세지 않습니다.'),
       priorityField(todo?.priority),
-      durationField(todo?.estimated_minutes),
+      durationField('예상 시간', todo?.estimated_minutes),
       field('tags', '태그', h('input', { type: 'text', value: todo?.tags.join(', ') ?? '' }), '쉼표로 나눠 적어 주세요. 10개까지 붙일 수 있습니다. 예: 웹, 복습'),
     ], todo ? '수정 저장' : '할 일 저장', async (values) => {
       const body = {
