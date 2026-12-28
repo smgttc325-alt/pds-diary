@@ -7,7 +7,11 @@ const target = (value) => {
   return `${url.hostname.replace('-pooler', '')}:${url.port || 5432}${url.pathname}`;
 };
 
+let chosen;
+
+// Checked once: afterwards DATABASE_URL is the test address itself.
 export function useTestDatabase() {
+  if (chosen) return chosen;
   const envFile = fileURLToPath(new URL('../.env.local', import.meta.url));
   if (existsSync(envFile)) process.loadEnvFile(envFile);
   const real = process.env.DATABASE_URL;
@@ -18,5 +22,6 @@ export function useTestDatabase() {
   }
   if (test) process.env.DATABASE_URL = test;
   else delete process.env.DATABASE_URL;
+  chosen = test;
   return test;
 }

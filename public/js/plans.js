@@ -30,6 +30,11 @@ export async function planList() {
           h('strong', {}, plan.title),
           h('span', {}, `${period(plan)} · 우선순위 ${PRIORITIES[plan.priority]} · 예상 ${minutes(plan.estimated_minutes)}`)))))
       : h('p', { class: 'empty' }, '아직 계획이 없습니다. 「새 계획」을 눌러 첫 계획을 세워 보세요.'),
+    h('section', {},
+      h('h2', {}, '내보내기'),
+      h('p', { class: 'meta' }, '계획, 수정 이력, 할 일, 실행 기록, 완료 기록, 회고 전체를 JSON 파일 하나로 받습니다. 삭제하거나 취소한 기록도 표시와 함께 들어 있습니다.'),
+      h('p', { class: 'meta' }, '로그인이 없어 링크를 아는 사람은 기록을 고치거나 지울 수도 있습니다. 가끔 받아서 보관해 두세요.'),
+      h('p', {}, h('a', { class: 'button', href: '/api/export', download: true }, '전체 데이터 내보내기'))),
   ];
 }
 
