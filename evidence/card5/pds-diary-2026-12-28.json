@@ -1,0 +1,2404 @@
+{
+  "schema": "pds-schema",
+  "schema_version": 2,
+  "exported_at": "2026-12-28T09:05:39.185+09:00",
+  "timezone": "Asia/Seoul",
+  "date_format": "날짜는 서울 달력의 YYYY-MM-DD, 시각은 +09:00이 붙은 서울 시각",
+  "duration_unit": "분 (정수). 이름이 _minutes로 끝나는 값",
+  "note": "deleted_at이 있는 행은 삭제 표시한 것이고, reopened_at이 있는 완료는 취소한 것이다",
+  "tables": {
+    "plans": [
+      {
+        "id": 1,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "current_revision_no": 2,
+        "source_review_id": null,
+        "idempotency_key": "c219f891-afa5-426d-8e39-d8cedc5d74a1",
+        "created_at": "2026-12-24T11:34:28.681+09:00",
+        "updated_at": "2026-12-24T11:34:29.106+09:00",
+        "deleted_at": "2026-12-24T11:34:29.324+09:00"
+      },
+      {
+        "id": 3,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "current_revision_no": 2,
+        "source_review_id": null,
+        "idempotency_key": "e2cb2dec-ee3b-4afa-a513-0cffa925d34a",
+        "created_at": "2026-12-28T08:23:21.809+09:00",
+        "updated_at": "2026-12-28T08:23:22.186+09:00",
+        "deleted_at": "2026-12-28T08:23:22.393+09:00"
+      },
+      {
+        "id": 5,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "23e87017-b6fd-4763-94e1-e54d2e25b13e",
+        "created_at": "2026-12-28T08:23:21.992+09:00",
+        "updated_at": "2026-12-28T08:23:21.992+09:00",
+        "deleted_at": "2026-12-28T08:23:25.698+09:00"
+      },
+      {
+        "id": 6,
+        "title": "[시험] 카드 2 캡처",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-31",
+        "priority": 2,
+        "success_criteria": "할 일 기능의 결과 화면을 남긴다",
+        "estimated_minutes": 240,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "363681e4-cfe0-49a4-81b7-3a11d254ce57",
+        "created_at": "2026-12-28T08:23:22.151+09:00",
+        "updated_at": "2026-12-28T08:23:22.151+09:00",
+        "deleted_at": "2026-12-28T08:23:42.808+09:00"
+      },
+      {
+        "id": 7,
+        "title": "[시험] 카드 2 캡처",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-31",
+        "priority": 2,
+        "success_criteria": "할 일 기능의 결과 화면을 남긴다",
+        "estimated_minutes": 240,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "e813b593-b1c9-4214-8005-b366fbf63550",
+        "created_at": "2026-12-28T08:24:02.532+09:00",
+        "updated_at": "2026-12-28T08:24:02.532+09:00",
+        "deleted_at": "2026-12-28T08:24:47.507+09:00"
+      },
+      {
+        "id": 8,
+        "title": "[시험] 버튼 확인",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-29",
+        "priority": 2,
+        "success_criteria": "버튼이 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "a09acd8a-9cac-47a1-b014-717c5531e187",
+        "created_at": "2026-12-28T08:24:47.887+09:00",
+        "updated_at": "2026-12-28T08:24:47.887+09:00",
+        "deleted_at": "2026-12-28T08:25:01.733+09:00"
+      },
+      {
+        "id": 9,
+        "title": "최근 보안 사고 관련 CVE 5건 분석",
+        "start_date": "2026-12-28",
+        "end_date": "2027-01-01",
+        "priority": 3,
+        "success_criteria": "CVE 5건마다 원인, 패치, 배울 점, 예전 방식과 달라진 점을 적은 요약을 저장했다",
+        "estimated_minutes": 620,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "c0de2812-0000-4000-8000-000000000000",
+        "created_at": "2026-12-28T08:36:32.908+09:00",
+        "updated_at": "2026-12-28T08:36:32.908+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 10,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "00bd65fb-c98e-4102-aa5f-22a3fa5a7ead",
+        "created_at": "2026-12-28T08:44:17.672+09:00",
+        "updated_at": "2026-12-28T08:44:17.672+09:00",
+        "deleted_at": "2026-12-28T08:44:21.705+09:00"
+      },
+      {
+        "id": 11,
+        "title": "[시험] 카드 3 캡처",
+        "start_date": "2026-12-20",
+        "end_date": "2026-12-31",
+        "priority": 2,
+        "success_criteria": "실행 기록과 완료 기록의 결과 화면을 남긴다",
+        "estimated_minutes": 120,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "e3df6a3a-022e-4d7f-8ead-8acbcaab19aa",
+        "created_at": "2026-12-28T08:44:17.702+09:00",
+        "updated_at": "2026-12-28T08:44:17.702+09:00",
+        "deleted_at": "2026-12-28T08:44:50.731+09:00"
+      },
+      {
+        "id": 12,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "current_revision_no": 2,
+        "source_review_id": null,
+        "idempotency_key": "dc87c508-3df3-4db5-8d78-2ffba9116872",
+        "created_at": "2026-12-28T08:44:17.719+09:00",
+        "updated_at": "2026-12-28T08:44:18.214+09:00",
+        "deleted_at": "2026-12-28T08:44:18.417+09:00"
+      },
+      {
+        "id": 13,
+        "title": "[시험] 실행 기록 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "실행 기록 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "384875fa-c514-4158-89fb-b4392a25a131",
+        "created_at": "2026-12-28T08:44:17.736+09:00",
+        "updated_at": "2026-12-28T08:44:17.736+09:00",
+        "deleted_at": "2026-12-28T08:44:20.325+09:00"
+      },
+      {
+        "id": 15,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "current_revision_no": 2,
+        "source_review_id": null,
+        "idempotency_key": "8befda7d-4227-4800-af10-87e766852ba6",
+        "created_at": "2026-12-28T08:54:46.416+09:00",
+        "updated_at": "2026-12-28T08:54:46.650+09:00",
+        "deleted_at": "2026-12-28T08:54:46.882+09:00"
+      },
+      {
+        "id": 17,
+        "title": "[시험] 회고 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "50c70152-bc54-48c2-91ad-9a6d4ce0ffbd",
+        "created_at": "2026-12-28T08:54:46.526+09:00",
+        "updated_at": "2026-12-28T08:54:46.526+09:00",
+        "deleted_at": "2026-12-28T08:54:51.036+09:00"
+      },
+      {
+        "id": 18,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "3039a1fb-04c9-4213-b8cb-ffa53b9efd81",
+        "created_at": "2026-12-28T08:54:46.555+09:00",
+        "updated_at": "2026-12-28T08:54:46.555+09:00",
+        "deleted_at": "2026-12-28T08:54:50.597+09:00"
+      },
+      {
+        "id": 19,
+        "title": "[시험] 실행 기록 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "실행 기록 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "77394730-1397-41d9-94f2-8f2e694f00d8",
+        "created_at": "2026-12-28T08:54:46.571+09:00",
+        "updated_at": "2026-12-28T08:54:46.571+09:00",
+        "deleted_at": "2026-12-28T08:54:49.619+09:00"
+      },
+      {
+        "id": 20,
+        "title": "[시험] 카드 4 캡처",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-31",
+        "priority": 3,
+        "success_criteria": "회고의 결과 화면을 남긴다",
+        "estimated_minutes": 150,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "734e62ab-6542-4ebb-8817-ab389260916e",
+        "created_at": "2026-12-28T08:54:47.005+09:00",
+        "updated_at": "2026-12-28T08:54:47.005+09:00",
+        "deleted_at": "2026-12-28T08:55:45.613+09:00"
+      },
+      {
+        "id": 21,
+        "title": "[시험] 다음 계획",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 90,
+        "current_revision_no": 1,
+        "source_review_id": 1,
+        "idempotency_key": "57892276-c267-41ba-b09f-f8e3434e489b",
+        "created_at": "2026-12-28T08:54:50.089+09:00",
+        "updated_at": "2026-12-28T08:54:50.089+09:00",
+        "deleted_at": "2026-12-28T08:54:50.836+09:00"
+      },
+      {
+        "id": 22,
+        "title": "[시험] 다음 계획",
+        "start_date": "2027-01-04",
+        "end_date": "2027-01-08",
+        "priority": 3,
+        "success_criteria": "개선점을 반영한 값이 보인다",
+        "estimated_minutes": 210,
+        "current_revision_no": 1,
+        "source_review_id": 2,
+        "idempotency_key": "072e8287-de5e-47df-9fa9-c3a1b9f0fcfb",
+        "created_at": "2026-12-28T08:55:37.667+09:00",
+        "updated_at": "2026-12-28T08:55:37.667+09:00",
+        "deleted_at": "2026-12-28T08:55:45.511+09:00"
+      },
+      {
+        "id": 23,
+        "title": "[시험] <script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "start_date": "2026-12-26",
+        "end_date": "2026-12-30",
+        "priority": 2,
+        "success_criteria": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "estimated_minutes": 150,
+        "current_revision_no": 2,
+        "source_review_id": null,
+        "idempotency_key": "11676974-ca07-492f-b75b-b1dcccd28ce0",
+        "created_at": "2026-12-28T09:02:47.684+09:00",
+        "updated_at": "2026-12-28T09:02:48.280+09:00",
+        "deleted_at": "2026-12-28T09:05:26.409+09:00"
+      },
+      {
+        "id": 24,
+        "title": "[시험] 다음 <script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "start_date": "2026-12-31",
+        "end_date": "2027-01-02",
+        "priority": 2,
+        "success_criteria": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "estimated_minutes": 180,
+        "current_revision_no": 1,
+        "source_review_id": 3,
+        "idempotency_key": "e56f5618-7650-4e47-8938-9a1555f4062c",
+        "created_at": "2026-12-28T09:02:51.708+09:00",
+        "updated_at": "2026-12-28T09:02:51.708+09:00",
+        "deleted_at": "2026-12-28T09:05:26.059+09:00"
+      },
+      {
+        "id": 25,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "current_revision_no": 2,
+        "source_review_id": null,
+        "idempotency_key": "659c7c40-1c99-495e-84b9-b89082d6b986",
+        "created_at": "2026-12-28T09:05:26.637+09:00",
+        "updated_at": "2026-12-28T09:05:26.909+09:00",
+        "deleted_at": "2026-12-28T09:05:27.133+09:00"
+      },
+      {
+        "id": 26,
+        "title": "[시험] 실행 기록 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "실행 기록 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "55ee8651-f6b7-48a7-b9fc-4bc3e551a49e",
+        "created_at": "2026-12-28T09:05:26.650+09:00",
+        "updated_at": "2026-12-28T09:05:26.650+09:00",
+        "deleted_at": "2026-12-28T09:05:29.270+09:00"
+      },
+      {
+        "id": 28,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "dd9db6fc-8f95-433e-834e-5aadc1eb4083",
+        "created_at": "2026-12-28T09:05:26.712+09:00",
+        "updated_at": "2026-12-28T09:05:26.712+09:00",
+        "deleted_at": "2026-12-28T09:05:30.036+09:00"
+      },
+      {
+        "id": 29,
+        "title": "[시험] 회고 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "current_revision_no": 1,
+        "source_review_id": null,
+        "idempotency_key": "dcdaaa78-24e4-485a-a069-cde4be0a0e3e",
+        "created_at": "2026-12-28T09:05:26.821+09:00",
+        "updated_at": "2026-12-28T09:05:26.821+09:00",
+        "deleted_at": "2026-12-28T09:05:31.052+09:00"
+      },
+      {
+        "id": 30,
+        "title": "[시험] 다음 계획",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 90,
+        "current_revision_no": 1,
+        "source_review_id": 4,
+        "idempotency_key": "1cb3e110-06ef-491d-9176-07134bd670f2",
+        "created_at": "2026-12-28T09:05:29.891+09:00",
+        "updated_at": "2026-12-28T09:05:29.891+09:00",
+        "deleted_at": "2026-12-28T09:05:30.812+09:00"
+      }
+    ],
+    "reviews": [
+      {
+        "id": 1,
+        "plan_id": 17,
+        "improvement": "<img src=x onerror=alert(1)> 여유를 둔다",
+        "created_at": "2026-12-28T08:54:49.789+09:00"
+      },
+      {
+        "id": 2,
+        "plan_id": 20,
+        "improvement": "처음 보는 주제는 자료 읽는 시간을 두 배로 잡는다",
+        "created_at": "2026-12-28T08:55:37.561+09:00"
+      },
+      {
+        "id": 3,
+        "plan_id": 23,
+        "improvement": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "created_at": "2026-12-28T09:02:49.985+09:00"
+      },
+      {
+        "id": 4,
+        "plan_id": 29,
+        "improvement": "<img src=x onerror=alert(1)> 여유를 둔다",
+        "created_at": "2026-12-28T09:05:29.683+09:00"
+      }
+    ],
+    "plan_revisions": [
+      {
+        "id": 1,
+        "plan_id": 1,
+        "revision_no": 1,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 330,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-24T11:34:28.681+09:00"
+      },
+      {
+        "id": 2,
+        "plan_id": 1,
+        "revision_no": 2,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "source_review_id": null,
+        "reason": "하루 더 필요",
+        "created_at": "2026-12-24T11:34:29.106+09:00"
+      },
+      {
+        "id": 3,
+        "plan_id": 3,
+        "revision_no": 1,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 330,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:23:21.809+09:00"
+      },
+      {
+        "id": 4,
+        "plan_id": 5,
+        "revision_no": 1,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:23:21.992+09:00"
+      },
+      {
+        "id": 5,
+        "plan_id": 6,
+        "revision_no": 1,
+        "title": "[시험] 카드 2 캡처",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-31",
+        "priority": 2,
+        "success_criteria": "할 일 기능의 결과 화면을 남긴다",
+        "estimated_minutes": 240,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:23:22.151+09:00"
+      },
+      {
+        "id": 6,
+        "plan_id": 3,
+        "revision_no": 2,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "source_review_id": null,
+        "reason": "하루 더 필요",
+        "created_at": "2026-12-28T08:23:22.186+09:00"
+      },
+      {
+        "id": 7,
+        "plan_id": 7,
+        "revision_no": 1,
+        "title": "[시험] 카드 2 캡처",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-31",
+        "priority": 2,
+        "success_criteria": "할 일 기능의 결과 화면을 남긴다",
+        "estimated_minutes": 240,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:24:02.532+09:00"
+      },
+      {
+        "id": 8,
+        "plan_id": 8,
+        "revision_no": 1,
+        "title": "[시험] 버튼 확인",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-29",
+        "priority": 2,
+        "success_criteria": "버튼이 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:24:47.887+09:00"
+      },
+      {
+        "id": 9,
+        "plan_id": 9,
+        "revision_no": 1,
+        "title": "최근 보안 사고 관련 CVE 5건 분석",
+        "start_date": "2026-12-28",
+        "end_date": "2027-01-01",
+        "priority": 3,
+        "success_criteria": "CVE 5건마다 원인, 패치, 배울 점, 예전 방식과 달라진 점을 적은 요약을 저장했다",
+        "estimated_minutes": 620,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:36:32.908+09:00"
+      },
+      {
+        "id": 10,
+        "plan_id": 10,
+        "revision_no": 1,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:44:17.672+09:00"
+      },
+      {
+        "id": 11,
+        "plan_id": 11,
+        "revision_no": 1,
+        "title": "[시험] 카드 3 캡처",
+        "start_date": "2026-12-20",
+        "end_date": "2026-12-31",
+        "priority": 2,
+        "success_criteria": "실행 기록과 완료 기록의 결과 화면을 남긴다",
+        "estimated_minutes": 120,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:44:17.702+09:00"
+      },
+      {
+        "id": 12,
+        "plan_id": 12,
+        "revision_no": 1,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 330,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:44:17.719+09:00"
+      },
+      {
+        "id": 13,
+        "plan_id": 13,
+        "revision_no": 1,
+        "title": "[시험] 실행 기록 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "실행 기록 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:44:17.736+09:00"
+      },
+      {
+        "id": 14,
+        "plan_id": 12,
+        "revision_no": 2,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "source_review_id": null,
+        "reason": "하루 더 필요",
+        "created_at": "2026-12-28T08:44:18.214+09:00"
+      },
+      {
+        "id": 15,
+        "plan_id": 15,
+        "revision_no": 1,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 330,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:54:46.416+09:00"
+      },
+      {
+        "id": 16,
+        "plan_id": 17,
+        "revision_no": 1,
+        "title": "[시험] 회고 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:54:46.526+09:00"
+      },
+      {
+        "id": 17,
+        "plan_id": 18,
+        "revision_no": 1,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:54:46.555+09:00"
+      },
+      {
+        "id": 18,
+        "plan_id": 19,
+        "revision_no": 1,
+        "title": "[시험] 실행 기록 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "실행 기록 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:54:46.571+09:00"
+      },
+      {
+        "id": 19,
+        "plan_id": 15,
+        "revision_no": 2,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "source_review_id": null,
+        "reason": "하루 더 필요",
+        "created_at": "2026-12-28T08:54:46.650+09:00"
+      },
+      {
+        "id": 20,
+        "plan_id": 20,
+        "revision_no": 1,
+        "title": "[시험] 카드 4 캡처",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-31",
+        "priority": 3,
+        "success_criteria": "회고의 결과 화면을 남긴다",
+        "estimated_minutes": 150,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T08:54:47.005+09:00"
+      },
+      {
+        "id": 21,
+        "plan_id": 21,
+        "revision_no": 1,
+        "title": "[시험] 다음 계획",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 90,
+        "source_review_id": 1,
+        "reason": null,
+        "created_at": "2026-12-28T08:54:50.089+09:00"
+      },
+      {
+        "id": 22,
+        "plan_id": 22,
+        "revision_no": 1,
+        "title": "[시험] 다음 계획",
+        "start_date": "2027-01-04",
+        "end_date": "2027-01-08",
+        "priority": 3,
+        "success_criteria": "개선점을 반영한 값이 보인다",
+        "estimated_minutes": 210,
+        "source_review_id": 2,
+        "reason": null,
+        "created_at": "2026-12-28T08:55:37.667+09:00"
+      },
+      {
+        "id": 23,
+        "plan_id": 23,
+        "revision_no": 1,
+        "title": "[시험] <script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "start_date": "2026-12-26",
+        "end_date": "2026-12-30",
+        "priority": 2,
+        "success_criteria": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "estimated_minutes": 90,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T09:02:47.684+09:00"
+      },
+      {
+        "id": 24,
+        "plan_id": 23,
+        "revision_no": 2,
+        "title": "[시험] <script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "start_date": "2026-12-26",
+        "end_date": "2026-12-30",
+        "priority": 2,
+        "success_criteria": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "estimated_minutes": 150,
+        "source_review_id": null,
+        "reason": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "created_at": "2026-12-28T09:02:48.280+09:00"
+      },
+      {
+        "id": 25,
+        "plan_id": 24,
+        "revision_no": 1,
+        "title": "[시험] 다음 <script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "start_date": "2026-12-31",
+        "end_date": "2027-01-02",
+        "priority": 2,
+        "success_criteria": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "estimated_minutes": 180,
+        "source_review_id": 3,
+        "reason": null,
+        "created_at": "2026-12-28T09:02:51.708+09:00"
+      },
+      {
+        "id": 26,
+        "plan_id": 25,
+        "revision_no": 1,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 330,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T09:05:26.637+09:00"
+      },
+      {
+        "id": 27,
+        "plan_id": 26,
+        "revision_no": 1,
+        "title": "[시험] 실행 기록 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "실행 기록 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T09:05:26.650+09:00"
+      },
+      {
+        "id": 28,
+        "plan_id": 28,
+        "revision_no": 1,
+        "title": "[시험] 할 일 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "할 일 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T09:05:26.712+09:00"
+      },
+      {
+        "id": 29,
+        "plan_id": 29,
+        "revision_no": 1,
+        "title": "[시험] 회고 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 60,
+        "source_review_id": null,
+        "reason": null,
+        "created_at": "2026-12-28T09:05:26.821+09:00"
+      },
+      {
+        "id": 30,
+        "plan_id": 25,
+        "revision_no": 2,
+        "title": "[시험] 공개 화면 확인",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-27",
+        "priority": 3,
+        "success_criteria": "값이 그대로 저장된다 <script>alert(1)</script>",
+        "estimated_minutes": 480,
+        "source_review_id": null,
+        "reason": "하루 더 필요",
+        "created_at": "2026-12-28T09:05:26.909+09:00"
+      },
+      {
+        "id": 31,
+        "plan_id": 30,
+        "revision_no": 1,
+        "title": "[시험] 다음 계획",
+        "start_date": "2026-12-24",
+        "end_date": "2026-12-26",
+        "priority": 2,
+        "success_criteria": "회고 기능이 모두 된다",
+        "estimated_minutes": 90,
+        "source_review_id": 4,
+        "reason": null,
+        "created_at": "2026-12-28T09:05:29.891+09:00"
+      }
+    ],
+    "todos": [
+      {
+        "id": 1,
+        "plan_id": 5,
+        "title": "고친 제목",
+        "due_date": null,
+        "priority": 1,
+        "estimated_minutes": 45,
+        "idempotency_key": "96a1522c-7098-41d1-b8d2-931ff44fbdec",
+        "created_at": "2026-12-28T08:23:22.112+09:00",
+        "updated_at": "2026-12-28T08:23:22.623+09:00",
+        "deleted_at": "2026-12-28T08:23:23.160+09:00"
+      },
+      {
+        "id": 2,
+        "plan_id": 6,
+        "title": "[시험] 자료 두 편 읽기",
+        "due_date": "2026-12-31",
+        "priority": 3,
+        "estimated_minutes": 120,
+        "idempotency_key": "6e7876ab-95b1-479f-be0b-5629be657aed",
+        "created_at": "2026-12-28T08:23:22.259+09:00",
+        "updated_at": "2026-12-28T08:23:30.661+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 4,
+        "plan_id": 6,
+        "title": "[시험] 표 만들기",
+        "due_date": "2026-12-30",
+        "priority": 3,
+        "estimated_minutes": 90,
+        "idempotency_key": "283d1a16-f739-4781-80b0-dedbcc2c1594",
+        "created_at": "2026-12-28T08:23:22.363+09:00",
+        "updated_at": "2026-12-28T08:23:22.363+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 5,
+        "plan_id": 6,
+        "title": "[시험] 요약 100% 쓰기",
+        "due_date": "2026-12-27",
+        "priority": 3,
+        "estimated_minutes": 45,
+        "idempotency_key": "1ce6f7ab-6298-4cfa-820e-9b4fc568ee70",
+        "created_at": "2026-12-28T08:23:22.468+09:00",
+        "updated_at": "2026-12-28T08:23:22.468+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 6,
+        "plan_id": 6,
+        "title": "[시험] 지울 할 일",
+        "due_date": null,
+        "priority": 1,
+        "estimated_minutes": 20,
+        "idempotency_key": "07d2453f-185d-4aae-a990-1ffa9e4b567f",
+        "created_at": "2026-12-28T08:23:22.569+09:00",
+        "updated_at": "2026-12-28T08:23:22.569+09:00",
+        "deleted_at": "2026-12-28T08:23:33.793+09:00"
+      },
+      {
+        "id": 7,
+        "plan_id": 5,
+        "title": "A100%",
+        "due_date": "2099-01-02",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "ca77702f-eaa9-488b-b0e1-245c676ba9fc",
+        "created_at": "2026-12-28T08:23:23.482+09:00",
+        "updated_at": "2026-12-28T08:23:23.482+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 8,
+        "plan_id": 5,
+        "title": "B",
+        "due_date": "2020-01-01",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "c4c9516b-a49b-44e7-9c4c-10aed4a0d3a5",
+        "created_at": "2026-12-28T08:23:23.586+09:00",
+        "updated_at": "2026-12-28T08:23:23.586+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 9,
+        "plan_id": 5,
+        "title": "C",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "12d99882-ed19-4ec9-9a05-fe3a2d59afd8",
+        "created_at": "2026-12-28T08:23:23.690+09:00",
+        "updated_at": "2026-12-28T08:23:23.690+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 10,
+        "plan_id": 5,
+        "title": "D",
+        "due_date": null,
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "8286df73-6f5f-4e17-9d5d-4fb4480ffa7d",
+        "created_at": "2026-12-28T08:23:23.793+09:00",
+        "updated_at": "2026-12-28T08:23:23.793+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 11,
+        "plan_id": 5,
+        "title": "E",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "dd6a5522-0785-41a8-8774-d5771d55534c",
+        "created_at": "2026-12-28T08:23:23.895+09:00",
+        "updated_at": "2026-12-28T08:23:23.895+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 12,
+        "plan_id": 7,
+        "title": "[시험] 자료 두 편 읽기",
+        "due_date": "2026-12-29",
+        "priority": 1,
+        "estimated_minutes": 120,
+        "idempotency_key": "968bc9aa-aa86-4bf4-b611-382876103aa5",
+        "created_at": "2026-12-28T08:24:02.646+09:00",
+        "updated_at": "2026-12-28T08:24:10.325+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 13,
+        "plan_id": 7,
+        "title": "[시험] 표 만들기",
+        "due_date": "2026-12-30",
+        "priority": 3,
+        "estimated_minutes": 90,
+        "idempotency_key": "125b2ec8-8ba2-4f1b-8eae-9c5e67a4a59f",
+        "created_at": "2026-12-28T08:24:02.750+09:00",
+        "updated_at": "2026-12-28T08:24:02.750+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 14,
+        "plan_id": 7,
+        "title": "[시험] 요약 100% 쓰기",
+        "due_date": "2026-12-27",
+        "priority": 3,
+        "estimated_minutes": 45,
+        "idempotency_key": "8229185e-1ed2-4929-b7d5-0776c80552df",
+        "created_at": "2026-12-28T08:24:02.862+09:00",
+        "updated_at": "2026-12-28T08:24:02.862+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 15,
+        "plan_id": 7,
+        "title": "[시험] 지울 할 일",
+        "due_date": null,
+        "priority": 1,
+        "estimated_minutes": 20,
+        "idempotency_key": "207b854b-f412-41c3-bf7d-d3801ed84fd0",
+        "created_at": "2026-12-28T08:24:02.967+09:00",
+        "updated_at": "2026-12-28T08:24:02.967+09:00",
+        "deleted_at": "2026-12-28T08:24:32.159+09:00"
+      },
+      {
+        "id": 16,
+        "plan_id": 8,
+        "title": "[시험] 하나",
+        "due_date": "2026-12-29",
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "7b6629a4-4baa-4050-9d76-bcfbca6e74f8",
+        "created_at": "2026-12-28T08:24:48.231+09:00",
+        "updated_at": "2026-12-28T08:24:48.231+09:00",
+        "deleted_at": "2026-12-28T08:25:00.610+09:00"
+      },
+      {
+        "id": 17,
+        "plan_id": 8,
+        "title": "[시험] 둘",
+        "due_date": "2026-12-29",
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "a9f6321c-f237-4f8b-8cbf-7f21626f4da0",
+        "created_at": "2026-12-28T08:24:48.662+09:00",
+        "updated_at": "2026-12-28T08:24:48.662+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 18,
+        "plan_id": 9,
+        "title": "CVE-2026-72898 Metabase 분석",
+        "due_date": "2026-12-28",
+        "priority": 3,
+        "estimated_minutes": 120,
+        "idempotency_key": "c0de2812-0000-4000-8000-000000000001",
+        "created_at": "2026-12-28T08:36:33.034+09:00",
+        "updated_at": "2026-12-28T08:36:33.034+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 19,
+        "plan_id": 9,
+        "title": "CVE-2017-10271 WebLogic 분석",
+        "due_date": "2026-12-29",
+        "priority": 3,
+        "estimated_minutes": 120,
+        "idempotency_key": "c0de2812-0000-4000-8000-000000000002",
+        "created_at": "2026-12-28T08:36:33.157+09:00",
+        "updated_at": "2026-12-28T08:36:33.157+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 20,
+        "plan_id": 9,
+        "title": "CVE-2025-55182 React2Shell 분석",
+        "due_date": "2026-12-30",
+        "priority": 2,
+        "estimated_minutes": 110,
+        "idempotency_key": "c0de2812-0000-4000-8000-000000000003",
+        "created_at": "2026-12-28T08:36:33.260+09:00",
+        "updated_at": "2026-12-28T08:36:33.260+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 21,
+        "plan_id": 9,
+        "title": "CVE-2016-5195 Dirty COW 분석",
+        "due_date": "2026-12-31",
+        "priority": 2,
+        "estimated_minutes": 150,
+        "idempotency_key": "c0de2812-0000-4000-8000-000000000004",
+        "created_at": "2026-12-28T08:36:33.367+09:00",
+        "updated_at": "2026-12-28T08:36:33.367+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 22,
+        "plan_id": 9,
+        "title": "CVE-2026-142748 NemesIIS 분석",
+        "due_date": "2027-01-01",
+        "priority": 1,
+        "estimated_minutes": 120,
+        "idempotency_key": "c0de2812-0000-4000-8000-000000000005",
+        "created_at": "2026-12-28T08:36:33.475+09:00",
+        "updated_at": "2026-12-28T08:36:33.475+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 23,
+        "plan_id": 10,
+        "title": "고친 제목",
+        "due_date": null,
+        "priority": 1,
+        "estimated_minutes": 45,
+        "idempotency_key": "2ac6b898-1358-48b8-b9cb-0c4512625322",
+        "created_at": "2026-12-28T08:44:17.785+09:00",
+        "updated_at": "2026-12-28T08:44:18.491+09:00",
+        "deleted_at": "2026-12-28T08:44:19.067+09:00"
+      },
+      {
+        "id": 24,
+        "plan_id": 13,
+        "title": "A",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "48f8d3f4-03ad-4831-97ee-cc02af7901a7",
+        "created_at": "2026-12-28T08:44:17.846+09:00",
+        "updated_at": "2026-12-28T08:44:17.846+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 25,
+        "plan_id": 13,
+        "title": "B",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "74155924-edc1-4e7c-91c9-df7de4682113",
+        "created_at": "2026-12-28T08:44:17.945+09:00",
+        "updated_at": "2026-12-28T08:44:17.945+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 26,
+        "plan_id": 11,
+        "title": "[시험] 자료 읽기",
+        "due_date": "2026-12-31",
+        "priority": 2,
+        "estimated_minutes": 60,
+        "idempotency_key": "472ecd7f-d3b6-4774-bf7d-69b3b7e51c5f",
+        "created_at": "2026-12-28T08:44:17.987+09:00",
+        "updated_at": "2026-12-28T08:44:17.987+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 27,
+        "plan_id": 13,
+        "title": "C",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "208b6da2-58ab-4261-8ca5-a326f0b1944f",
+        "created_at": "2026-12-28T08:44:18.046+09:00",
+        "updated_at": "2026-12-28T08:44:18.046+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 28,
+        "plan_id": 11,
+        "title": "[시험] 표 만들기",
+        "due_date": "2026-12-31",
+        "priority": 2,
+        "estimated_minutes": 60,
+        "idempotency_key": "ada92cc2-97cd-4a03-9a83-b90a57a53bfa",
+        "created_at": "2026-12-28T08:44:18.086+09:00",
+        "updated_at": "2026-12-28T08:44:18.086+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 30,
+        "plan_id": 10,
+        "title": "A100%",
+        "due_date": "2099-01-02",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "b1a813ee-1f01-4f13-9c72-af782d228192",
+        "created_at": "2026-12-28T08:44:19.358+09:00",
+        "updated_at": "2026-12-28T08:44:19.358+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 31,
+        "plan_id": 10,
+        "title": "B",
+        "due_date": "2020-01-01",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "4fd2d86d-c499-43ac-8e4b-ea35fa39d974",
+        "created_at": "2026-12-28T08:44:19.477+09:00",
+        "updated_at": "2026-12-28T08:44:19.477+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 32,
+        "plan_id": 10,
+        "title": "C",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "5381fb88-b261-4421-be6f-c6ba06cb3b9d",
+        "created_at": "2026-12-28T08:44:19.596+09:00",
+        "updated_at": "2026-12-28T08:44:19.596+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 33,
+        "plan_id": 10,
+        "title": "D",
+        "due_date": null,
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "00ca7623-5723-4fd6-9457-58a172119da2",
+        "created_at": "2026-12-28T08:44:19.700+09:00",
+        "updated_at": "2026-12-28T08:44:19.700+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 34,
+        "plan_id": 10,
+        "title": "E",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "ceea8722-e24f-4d0e-bce3-b333ba694fe2",
+        "created_at": "2026-12-28T08:44:19.801+09:00",
+        "updated_at": "2026-12-28T08:44:19.801+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 35,
+        "plan_id": 19,
+        "title": "A",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "8d721654-31c1-4a68-897e-aab627b4e615",
+        "created_at": "2026-12-28T08:54:46.669+09:00",
+        "updated_at": "2026-12-28T08:54:46.669+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 36,
+        "plan_id": 18,
+        "title": "고친 제목",
+        "due_date": null,
+        "priority": 1,
+        "estimated_minutes": 45,
+        "idempotency_key": "db0449de-8852-496f-9258-483ddd5082d4",
+        "created_at": "2026-12-28T08:54:46.679+09:00",
+        "updated_at": "2026-12-28T08:54:47.077+09:00",
+        "deleted_at": "2026-12-28T08:54:47.746+09:00"
+      },
+      {
+        "id": 37,
+        "plan_id": 17,
+        "title": "어제 마감",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "81f78a16-c1b9-4204-a579-c6984e43c8ff",
+        "created_at": "2026-12-28T08:54:46.745+09:00",
+        "updated_at": "2026-12-28T08:54:46.745+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 39,
+        "plan_id": 19,
+        "title": "B",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "f3ea94cf-5653-4f4f-a7fc-3d6a723c827a",
+        "created_at": "2026-12-28T08:54:46.800+09:00",
+        "updated_at": "2026-12-28T08:54:46.800+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 40,
+        "plan_id": 17,
+        "title": "오늘 마감",
+        "due_date": "2026-12-28",
+        "priority": 2,
+        "estimated_minutes": 45,
+        "idempotency_key": "6e6068b7-5945-4d91-8218-63f3c153d774",
+        "created_at": "2026-12-28T08:54:46.914+09:00",
+        "updated_at": "2026-12-28T08:54:46.914+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 41,
+        "plan_id": 19,
+        "title": "C",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "8b3e7e17-c4c5-4a40-b957-6ffafbc8b29c",
+        "created_at": "2026-12-28T08:54:46.933+09:00",
+        "updated_at": "2026-12-28T08:54:46.933+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 42,
+        "plan_id": 17,
+        "title": "내일 마감",
+        "due_date": "2026-12-29",
+        "priority": 2,
+        "estimated_minutes": 15,
+        "idempotency_key": "b5f7bc9e-eacc-468a-9b8d-d5d9886c996e",
+        "created_at": "2026-12-28T08:54:47.037+09:00",
+        "updated_at": "2026-12-28T08:54:47.037+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 43,
+        "plan_id": 20,
+        "title": "[시험] 자료 읽기",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "7351b0e6-f1a3-4ab3-bf1e-07fe8e6b47f3",
+        "created_at": "2026-12-28T08:54:47.107+09:00",
+        "updated_at": "2026-12-28T08:54:47.107+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 44,
+        "plan_id": 17,
+        "title": "어제 마감, 완료",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 60,
+        "idempotency_key": "38342f21-fc09-4277-a1c6-2eb715b47f43",
+        "created_at": "2026-12-28T08:54:47.144+09:00",
+        "updated_at": "2026-12-28T08:54:47.144+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 45,
+        "plan_id": 20,
+        "title": "[시험] 표 만들기",
+        "due_date": "2026-12-28",
+        "priority": 2,
+        "estimated_minutes": 45,
+        "idempotency_key": "810abedf-f616-4d83-9fdf-4af70130681c",
+        "created_at": "2026-12-28T08:54:47.220+09:00",
+        "updated_at": "2026-12-28T08:54:47.220+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 46,
+        "plan_id": 17,
+        "title": "어제 마감, 완료 취소",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 10,
+        "idempotency_key": "a6f19417-a7dc-4b20-9dab-516c920c242b",
+        "created_at": "2026-12-28T08:54:47.250+09:00",
+        "updated_at": "2026-12-28T08:54:47.250+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 47,
+        "plan_id": 20,
+        "title": "[시험] 요약 쓰기",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 60,
+        "idempotency_key": "4a7681f2-ddf6-4136-948f-53218c57f0a6",
+        "created_at": "2026-12-28T08:54:47.330+09:00",
+        "updated_at": "2026-12-28T08:54:47.330+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 48,
+        "plan_id": 17,
+        "title": "마감일 없음",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 20,
+        "idempotency_key": "a3fb4533-d488-4d0f-9048-57412539d76e",
+        "created_at": "2026-12-28T08:54:47.347+09:00",
+        "updated_at": "2026-12-28T08:54:47.347+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 49,
+        "plan_id": 17,
+        "title": "삭제함",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 500,
+        "idempotency_key": "1901772a-2716-4c62-8ffc-7096aa7a7e82",
+        "created_at": "2026-12-28T08:54:47.454+09:00",
+        "updated_at": "2026-12-28T08:54:47.454+09:00",
+        "deleted_at": "2026-12-28T08:54:48.885+09:00"
+      },
+      {
+        "id": 50,
+        "plan_id": 20,
+        "title": "[시험] 검토하기",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 20,
+        "idempotency_key": "dc3e63a8-8aa5-4582-a0ec-ee197a6bc801",
+        "created_at": "2026-12-28T08:54:47.457+09:00",
+        "updated_at": "2026-12-28T08:54:47.457+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 51,
+        "plan_id": 18,
+        "title": "A100%",
+        "due_date": "2099-01-02",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "3d30df84-0a31-485a-b8fc-4e9a045fc664",
+        "created_at": "2026-12-28T08:54:48.053+09:00",
+        "updated_at": "2026-12-28T08:54:48.053+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 52,
+        "plan_id": 18,
+        "title": "B",
+        "due_date": "2020-01-01",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "f704157e-a48a-4903-b901-bf8c95fffa78",
+        "created_at": "2026-12-28T08:54:48.158+09:00",
+        "updated_at": "2026-12-28T08:54:48.158+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 53,
+        "plan_id": 18,
+        "title": "C",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "c0eff1fc-3635-4773-8745-1e99cc0dc4d1",
+        "created_at": "2026-12-28T08:54:48.263+09:00",
+        "updated_at": "2026-12-28T08:54:48.263+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 54,
+        "plan_id": 18,
+        "title": "D",
+        "due_date": null,
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "eb28cf4a-958b-4fef-a6ee-1dbe67892722",
+        "created_at": "2026-12-28T08:54:48.365+09:00",
+        "updated_at": "2026-12-28T08:54:48.365+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 55,
+        "plan_id": 18,
+        "title": "E",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "8624e2e9-bd32-4fc7-bceb-22aaffe2e86e",
+        "created_at": "2026-12-28T08:54:48.496+09:00",
+        "updated_at": "2026-12-28T08:54:48.496+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 56,
+        "plan_id": 23,
+        "title": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 40,
+        "idempotency_key": "6f5a6e13-1a06-4011-b176-ec12e33d77f9",
+        "created_at": "2026-12-28T09:02:48.815+09:00",
+        "updated_at": "2026-12-28T09:02:48.815+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 57,
+        "plan_id": 26,
+        "title": "A",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "c2939fdf-4ae4-4834-89b5-95c65c7b7ff6",
+        "created_at": "2026-12-28T09:05:26.762+09:00",
+        "updated_at": "2026-12-28T09:05:26.762+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 58,
+        "plan_id": 28,
+        "title": "고친 제목",
+        "due_date": null,
+        "priority": 1,
+        "estimated_minutes": 45,
+        "idempotency_key": "b4aeb55a-4a7f-40c7-9900-d6de3fe73567",
+        "created_at": "2026-12-28T09:05:26.819+09:00",
+        "updated_at": "2026-12-28T09:05:27.130+09:00",
+        "deleted_at": "2026-12-28T09:05:27.669+09:00"
+      },
+      {
+        "id": 60,
+        "plan_id": 26,
+        "title": "B",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "093ced08-097e-4ad3-8972-971eafea37c3",
+        "created_at": "2026-12-28T09:05:26.872+09:00",
+        "updated_at": "2026-12-28T09:05:26.872+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 61,
+        "plan_id": 26,
+        "title": "C",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "25fd8432-6c80-4467-9863-7933285f46a2",
+        "created_at": "2026-12-28T09:05:26.976+09:00",
+        "updated_at": "2026-12-28T09:05:26.976+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 62,
+        "plan_id": 29,
+        "title": "어제 마감",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 30,
+        "idempotency_key": "b2f4da93-be05-4b40-8f93-397f92589757",
+        "created_at": "2026-12-28T09:05:27.038+09:00",
+        "updated_at": "2026-12-28T09:05:27.038+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 63,
+        "plan_id": 29,
+        "title": "오늘 마감",
+        "due_date": "2026-12-28",
+        "priority": 2,
+        "estimated_minutes": 45,
+        "idempotency_key": "38d7b9e4-9ea7-4e4f-bcfb-17185c256ec5",
+        "created_at": "2026-12-28T09:05:27.146+09:00",
+        "updated_at": "2026-12-28T09:05:27.146+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 64,
+        "plan_id": 29,
+        "title": "내일 마감",
+        "due_date": "2026-12-29",
+        "priority": 2,
+        "estimated_minutes": 15,
+        "idempotency_key": "6b3fc577-c7dc-4f39-adf5-834a729b3722",
+        "created_at": "2026-12-28T09:05:27.249+09:00",
+        "updated_at": "2026-12-28T09:05:27.249+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 65,
+        "plan_id": 29,
+        "title": "어제 마감, 완료",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 60,
+        "idempotency_key": "e927d938-10cc-4937-8db9-5421ea7547fa",
+        "created_at": "2026-12-28T09:05:27.357+09:00",
+        "updated_at": "2026-12-28T09:05:27.357+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 66,
+        "plan_id": 29,
+        "title": "어제 마감, 완료 취소",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 10,
+        "idempotency_key": "de1b2483-a3fe-427d-b82c-25854efbdd74",
+        "created_at": "2026-12-28T09:05:27.459+09:00",
+        "updated_at": "2026-12-28T09:05:27.459+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 67,
+        "plan_id": 29,
+        "title": "마감일 없음",
+        "due_date": null,
+        "priority": 2,
+        "estimated_minutes": 20,
+        "idempotency_key": "b2e108b7-43b2-4f9a-b379-586e205347df",
+        "created_at": "2026-12-28T09:05:27.563+09:00",
+        "updated_at": "2026-12-28T09:05:27.563+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 68,
+        "plan_id": 29,
+        "title": "삭제함",
+        "due_date": "2026-12-27",
+        "priority": 2,
+        "estimated_minutes": 500,
+        "idempotency_key": "9cb3742d-1a3f-4938-8362-63a9471d1174",
+        "created_at": "2026-12-28T09:05:27.668+09:00",
+        "updated_at": "2026-12-28T09:05:27.668+09:00",
+        "deleted_at": "2026-12-28T09:05:28.883+09:00"
+      },
+      {
+        "id": 69,
+        "plan_id": 28,
+        "title": "A100%",
+        "due_date": "2099-01-02",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "58340ce3-5f84-40d4-8c04-2b4dfb798112",
+        "created_at": "2026-12-28T09:05:27.959+09:00",
+        "updated_at": "2026-12-28T09:05:27.959+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 70,
+        "plan_id": 28,
+        "title": "B",
+        "due_date": "2020-01-01",
+        "priority": 1,
+        "estimated_minutes": 30,
+        "idempotency_key": "19a135b4-d1ce-40de-ab0a-074a3925f505",
+        "created_at": "2026-12-28T09:05:28.061+09:00",
+        "updated_at": "2026-12-28T09:05:28.061+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 71,
+        "plan_id": 28,
+        "title": "C",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "508e8a39-46b4-44f0-bbdd-eb0ea740dc9f",
+        "created_at": "2026-12-28T09:05:28.163+09:00",
+        "updated_at": "2026-12-28T09:05:28.163+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 72,
+        "plan_id": 28,
+        "title": "D",
+        "due_date": null,
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "23b4cde5-7eae-4954-aa0d-9e4e44e6cf59",
+        "created_at": "2026-12-28T09:05:28.268+09:00",
+        "updated_at": "2026-12-28T09:05:28.268+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 73,
+        "plan_id": 28,
+        "title": "E",
+        "due_date": "2099-01-01",
+        "priority": 3,
+        "estimated_minutes": 30,
+        "idempotency_key": "eeb23b97-c2ab-42ce-951a-436e98e66152",
+        "created_at": "2026-12-28T09:05:28.370+09:00",
+        "updated_at": "2026-12-28T09:05:28.370+09:00",
+        "deleted_at": null
+      }
+    ],
+    "todo_tags": [
+      {
+        "todo_id": 1,
+        "tag": "new"
+      },
+      {
+        "todo_id": 2,
+        "tag": "수정함"
+      },
+      {
+        "todo_id": 2,
+        "tag": "읽기"
+      },
+      {
+        "todo_id": 4,
+        "tag": "정리"
+      },
+      {
+        "todo_id": 4,
+        "tag": "표"
+      },
+      {
+        "todo_id": 5,
+        "tag": "정리"
+      },
+      {
+        "todo_id": 7,
+        "tag": "web"
+      },
+      {
+        "todo_id": 9,
+        "tag": "a_b"
+      },
+      {
+        "todo_id": 11,
+        "tag": "webapp"
+      },
+      {
+        "todo_id": 12,
+        "tag": "수정함"
+      },
+      {
+        "todo_id": 12,
+        "tag": "읽기"
+      },
+      {
+        "todo_id": 13,
+        "tag": "정리"
+      },
+      {
+        "todo_id": 13,
+        "tag": "표"
+      },
+      {
+        "todo_id": 14,
+        "tag": "정리"
+      },
+      {
+        "todo_id": 16,
+        "tag": "<b>굵게</b>"
+      },
+      {
+        "todo_id": 16,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 17,
+        "tag": "<b>굵게</b>"
+      },
+      {
+        "todo_id": 17,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 18,
+        "tag": "SQL 삽입"
+      },
+      {
+        "todo_id": 19,
+        "tag": "역직렬화"
+      },
+      {
+        "todo_id": 20,
+        "tag": "역직렬화"
+      },
+      {
+        "todo_id": 21,
+        "tag": "경쟁 조건"
+      },
+      {
+        "todo_id": 22,
+        "tag": "코드 삽입"
+      },
+      {
+        "todo_id": 23,
+        "tag": "new"
+      },
+      {
+        "todo_id": 24,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 25,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 26,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 27,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 28,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 30,
+        "tag": "web"
+      },
+      {
+        "todo_id": 32,
+        "tag": "a_b"
+      },
+      {
+        "todo_id": 34,
+        "tag": "webapp"
+      },
+      {
+        "todo_id": 35,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 36,
+        "tag": "new"
+      },
+      {
+        "todo_id": 39,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 41,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 43,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 45,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 47,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 50,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 51,
+        "tag": "web"
+      },
+      {
+        "todo_id": 53,
+        "tag": "a_b"
+      },
+      {
+        "todo_id": 55,
+        "tag": "webapp"
+      },
+      {
+        "todo_id": 56,
+        "tag": "\"><svg onload=alert(1)>"
+      },
+      {
+        "todo_id": 56,
+        "tag": "<img src=x onerror=alert(1)>"
+      },
+      {
+        "todo_id": 56,
+        "tag": "<script>alert(1)</script>"
+      },
+      {
+        "todo_id": 57,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 58,
+        "tag": "new"
+      },
+      {
+        "todo_id": 60,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 61,
+        "tag": "시험"
+      },
+      {
+        "todo_id": 69,
+        "tag": "web"
+      },
+      {
+        "todo_id": 71,
+        "tag": "a_b"
+      },
+      {
+        "todo_id": 73,
+        "tag": "webapp"
+      }
+    ],
+    "executions": [
+      {
+        "id": 1,
+        "todo_id": 26,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T10:10:00.000+09:00",
+        "actual_minutes": 60,
+        "blocker_reason": "용어가 낯설어 찾아보느라 오래 걸림",
+        "idempotency_key": "164773cf-b820-4946-b685-48eea93bdabc",
+        "created_at": "2026-12-28T08:44:18.210+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 2,
+        "todo_id": 26,
+        "started_at": "2026-12-20T23:40:00.000+09:00",
+        "ended_at": "2026-12-21T00:15:00.000+09:00",
+        "actual_minutes": 35,
+        "blocker_reason": null,
+        "idempotency_key": "ab163d22-0acc-4044-b13d-203825d56961",
+        "created_at": "2026-12-28T08:44:18.319+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 3,
+        "todo_id": 24,
+        "started_at": "2026-12-20T00:30:00.000+09:00",
+        "ended_at": "2026-12-20T02:40:00.000+09:00",
+        "actual_minutes": 115,
+        "blocker_reason": "<img src=x onerror=alert(1)>",
+        "idempotency_key": "c0a4f891-d599-4fa1-94d5-ebe5439fa317",
+        "created_at": "2026-12-28T08:44:18.354+09:00",
+        "deleted_at": "2026-12-28T08:44:19.008+09:00"
+      },
+      {
+        "id": 5,
+        "todo_id": 24,
+        "started_at": "2026-12-20T00:30:00.000+09:00",
+        "ended_at": "2026-12-20T02:40:00.000+09:00",
+        "actual_minutes": 5,
+        "blocker_reason": null,
+        "idempotency_key": "0c893592-1db0-46a5-a462-bab2fcd13206",
+        "created_at": "2026-12-28T08:44:18.806+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 6,
+        "todo_id": 35,
+        "started_at": "2026-12-20T00:30:00.000+09:00",
+        "ended_at": "2026-12-20T02:40:00.000+09:00",
+        "actual_minutes": 115,
+        "blocker_reason": "<img src=x onerror=alert(1)>",
+        "idempotency_key": "65159f50-7f8c-44b1-81ca-99ce966d3f41",
+        "created_at": "2026-12-28T08:54:47.269+09:00",
+        "deleted_at": "2026-12-28T08:54:47.976+09:00"
+      },
+      {
+        "id": 8,
+        "todo_id": 37,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 40,
+        "blocker_reason": "자료 없음",
+        "idempotency_key": "4802713f-14ab-434c-a2e5-283415b957de",
+        "created_at": "2026-12-28T08:54:47.558+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 9,
+        "todo_id": 43,
+        "started_at": "2026-12-27T09:00:00.000+09:00",
+        "ended_at": "2026-12-27T11:00:00.000+09:00",
+        "actual_minutes": 60,
+        "blocker_reason": "용어가 낯설어 찾아보느라 오래 걸림",
+        "idempotency_key": "dfb20270-3344-43a9-8fb2-248201f39f44",
+        "created_at": "2026-12-28T08:54:47.577+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 10,
+        "todo_id": 37,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 20,
+        "blocker_reason": "환경 문제",
+        "idempotency_key": "a27b8413-9a5b-41bc-a313-ce404cb5e181",
+        "created_at": "2026-12-28T08:54:47.669+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 11,
+        "todo_id": 43,
+        "started_at": "2026-12-27T13:00:00.000+09:00",
+        "ended_at": "2026-12-27T15:00:00.000+09:00",
+        "actual_minutes": 25,
+        "blocker_reason": "자료 한 편을 찾지 못함",
+        "idempotency_key": "73853c2a-8ec4-4240-a0f0-fba1ec32305e",
+        "created_at": "2026-12-28T08:54:47.680+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 12,
+        "todo_id": 40,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 50,
+        "blocker_reason": null,
+        "idempotency_key": "a25ba550-b915-4e8c-bb44-1dbe5108fa45",
+        "created_at": "2026-12-28T08:54:47.775+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 13,
+        "todo_id": 35,
+        "started_at": "2026-12-20T00:30:00.000+09:00",
+        "ended_at": "2026-12-20T02:40:00.000+09:00",
+        "actual_minutes": 5,
+        "blocker_reason": null,
+        "idempotency_key": "56bf2172-f0d0-40dd-9480-13b8ff092540",
+        "created_at": "2026-12-28T08:54:47.775+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 14,
+        "todo_id": 45,
+        "started_at": "2026-12-27T15:00:00.000+09:00",
+        "ended_at": "2026-12-27T17:00:00.000+09:00",
+        "actual_minutes": 50,
+        "blocker_reason": null,
+        "idempotency_key": "ceb33f94-cfb9-438e-9812-ec634a4701b1",
+        "created_at": "2026-12-28T08:54:47.782+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 15,
+        "todo_id": 42,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 99,
+        "blocker_reason": "잘못 적음",
+        "idempotency_key": "1aa2ae0f-8442-45b1-ab89-754b8e173029",
+        "created_at": "2026-12-28T08:54:47.879+09:00",
+        "deleted_at": "2026-12-28T08:54:47.979+09:00"
+      },
+      {
+        "id": 16,
+        "todo_id": 47,
+        "started_at": "2026-12-27T19:00:00.000+09:00",
+        "ended_at": "2026-12-27T21:00:00.000+09:00",
+        "actual_minutes": 45,
+        "blocker_reason": null,
+        "idempotency_key": "7f4200e6-58ee-4523-a2d8-7225513f6885",
+        "created_at": "2026-12-28T08:54:47.904+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 17,
+        "todo_id": 44,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 45,
+        "blocker_reason": null,
+        "idempotency_key": "7ef3ba77-8a6a-4798-95c6-1b5b1c19917d",
+        "created_at": "2026-12-28T08:54:48.074+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 18,
+        "todo_id": 49,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 300,
+        "blocker_reason": "막힘",
+        "idempotency_key": "efce6c71-74d8-4025-98ed-bc827e6d8b95",
+        "created_at": "2026-12-28T08:54:48.558+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 19,
+        "todo_id": 56,
+        "started_at": "2026-12-27T00:30:00.000+09:00",
+        "ended_at": "2026-12-27T02:00:00.000+09:00",
+        "actual_minutes": 80,
+        "blocker_reason": "<script>alert(1)</script> <img src=x onerror=alert(1)> \"><svg onload=alert(1)>",
+        "idempotency_key": "5fc8b3a5-a4d2-4fee-a286-9e432900de4c",
+        "created_at": "2026-12-28T09:02:49.356+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 20,
+        "todo_id": 57,
+        "started_at": "2026-12-20T00:30:00.000+09:00",
+        "ended_at": "2026-12-20T02:40:00.000+09:00",
+        "actual_minutes": 115,
+        "blocker_reason": "<img src=x onerror=alert(1)>",
+        "idempotency_key": "ebb7ab3d-dbc9-4a8f-bd59-f5cb1ac16904",
+        "created_at": "2026-12-28T09:05:27.294+09:00",
+        "deleted_at": "2026-12-28T09:05:27.951+09:00"
+      },
+      {
+        "id": 22,
+        "todo_id": 57,
+        "started_at": "2026-12-20T00:30:00.000+09:00",
+        "ended_at": "2026-12-20T02:40:00.000+09:00",
+        "actual_minutes": 5,
+        "blocker_reason": null,
+        "idempotency_key": "26fb3baa-83b8-4c3a-9598-422e8ef5ba52",
+        "created_at": "2026-12-28T09:05:27.699+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 23,
+        "todo_id": 62,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 40,
+        "blocker_reason": "자료 없음",
+        "idempotency_key": "f65ab892-8d34-4a2b-9b6b-ab335c87a889",
+        "created_at": "2026-12-28T09:05:27.765+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 24,
+        "todo_id": 62,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 20,
+        "blocker_reason": "환경 문제",
+        "idempotency_key": "ee5479d1-d137-4504-a988-a979ec0e1668",
+        "created_at": "2026-12-28T09:05:27.877+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 25,
+        "todo_id": 63,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 50,
+        "blocker_reason": null,
+        "idempotency_key": "4ce8d1b3-3f94-45bd-8bd3-be720f35dde8",
+        "created_at": "2026-12-28T09:05:27.976+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 26,
+        "todo_id": 64,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 99,
+        "blocker_reason": "잘못 적음",
+        "idempotency_key": "3a9c84dd-3b1e-4242-9def-317d45386fea",
+        "created_at": "2026-12-28T09:05:28.084+09:00",
+        "deleted_at": "2026-12-28T09:05:28.186+09:00"
+      },
+      {
+        "id": 27,
+        "todo_id": 65,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 45,
+        "blocker_reason": null,
+        "idempotency_key": "5a8fc6a4-ac24-4d11-9848-e81a4b488b1a",
+        "created_at": "2026-12-28T09:05:28.278+09:00",
+        "deleted_at": null
+      },
+      {
+        "id": 28,
+        "todo_id": 68,
+        "started_at": "2026-12-20T09:00:00.000+09:00",
+        "ended_at": "2026-12-20T17:00:00.000+09:00",
+        "actual_minutes": 300,
+        "blocker_reason": "막힘",
+        "idempotency_key": "cac47faf-bef8-4354-8bd2-7513deef92e3",
+        "created_at": "2026-12-28T09:05:28.684+09:00",
+        "deleted_at": null
+      }
+    ],
+    "completions": [
+      {
+        "id": 1,
+        "todo_id": 1,
+        "completed_at": "2026-12-28T08:23:22.825+09:00",
+        "reopened_at": "2026-12-28T08:23:22.962+09:00",
+        "idempotency_key": "a8d5816c-bee2-4f0c-b1e8-76ea2a3679e1"
+      },
+      {
+        "id": 4,
+        "todo_id": 11,
+        "completed_at": "2026-12-28T08:23:23.999+09:00",
+        "reopened_at": null,
+        "idempotency_key": "eeca71b1-3b09-40c6-898d-fdc4020c20c5"
+      },
+      {
+        "id": 5,
+        "todo_id": 4,
+        "completed_at": "2026-12-28T08:23:31.674+09:00",
+        "reopened_at": "2026-12-28T08:23:32.764+09:00",
+        "idempotency_key": "e332d92a-ad8c-4f78-8f5f-ad44c1358e38"
+      },
+      {
+        "id": 6,
+        "todo_id": 4,
+        "completed_at": "2026-12-28T08:23:34.812+09:00",
+        "reopened_at": null,
+        "idempotency_key": "cc22ec51-237c-463e-b6a9-f1be325b72db"
+      },
+      {
+        "id": 7,
+        "todo_id": 13,
+        "completed_at": "2026-12-28T08:24:17.582+09:00",
+        "reopened_at": "2026-12-28T08:24:24.882+09:00",
+        "idempotency_key": "82a9c612-bf4a-48e0-933a-14bf8e6cd66d"
+      },
+      {
+        "id": 8,
+        "todo_id": 13,
+        "completed_at": "2026-12-28T08:24:39.488+09:00",
+        "reopened_at": null,
+        "idempotency_key": "3bcb5ed0-bbb1-4bbe-abb9-53e5bb410318"
+      },
+      {
+        "id": 9,
+        "todo_id": 16,
+        "completed_at": "2026-12-28T08:24:58.472+09:00",
+        "reopened_at": "2026-12-28T08:24:59.806+09:00",
+        "idempotency_key": "459578ab-63f5-4a7d-8932-340ee38b1978"
+      },
+      {
+        "id": 11,
+        "todo_id": 23,
+        "completed_at": "2026-12-28T08:44:18.705+09:00",
+        "reopened_at": "2026-12-28T08:44:18.850+09:00",
+        "idempotency_key": "5cc50580-7f06-4c77-8060-6819136c6c19"
+      },
+      {
+        "id": 13,
+        "todo_id": 25,
+        "completed_at": "2026-12-28T08:44:19.418+09:00",
+        "reopened_at": null,
+        "idempotency_key": "c0a4f891-d599-4fa1-94d5-ebe5439fa317"
+      },
+      {
+        "id": 15,
+        "todo_id": 34,
+        "completed_at": "2026-12-28T08:44:19.902+09:00",
+        "reopened_at": null,
+        "idempotency_key": "f7e919e2-f541-448f-9c37-b11e8e481839"
+      },
+      {
+        "id": 16,
+        "todo_id": 27,
+        "completed_at": "2026-12-28T08:44:19.932+09:00",
+        "reopened_at": null,
+        "idempotency_key": "1e598f5c-4578-49ab-8b74-31961f429e99"
+      },
+      {
+        "id": 18,
+        "todo_id": 28,
+        "completed_at": "2026-12-28T08:44:38.422+09:00",
+        "reopened_at": null,
+        "idempotency_key": "e1470a3e-7401-454b-8418-374c1b70b508"
+      },
+      {
+        "id": 19,
+        "todo_id": 36,
+        "completed_at": "2026-12-28T08:54:47.329+09:00",
+        "reopened_at": "2026-12-28T08:54:47.531+09:00",
+        "idempotency_key": "5aa4aa2e-71cb-4c80-9811-f1a84b70ca02"
+      },
+      {
+        "id": 22,
+        "todo_id": 47,
+        "completed_at": "2026-12-28T08:54:48.012+09:00",
+        "reopened_at": null,
+        "idempotency_key": "e756dd9e-660b-41e9-a16d-46581b307a07"
+      },
+      {
+        "id": 23,
+        "todo_id": 44,
+        "completed_at": "2026-12-28T08:54:48.174+09:00",
+        "reopened_at": null,
+        "idempotency_key": "ae5cd3a8-fe29-471d-bd76-1dd22ce13e2e"
+      },
+      {
+        "id": 24,
+        "todo_id": 46,
+        "completed_at": "2026-12-28T08:54:48.274+09:00",
+        "reopened_at": "2026-12-28T08:54:48.432+09:00",
+        "idempotency_key": "d4fe9fdd-c02a-40f4-855a-c39c5fcfcd32"
+      },
+      {
+        "id": 25,
+        "todo_id": 39,
+        "completed_at": "2026-12-28T08:54:48.426+09:00",
+        "reopened_at": null,
+        "idempotency_key": "65159f50-7f8c-44b1-81ca-99ce966d3f41"
+      },
+      {
+        "id": 27,
+        "todo_id": 49,
+        "completed_at": "2026-12-28T08:54:48.710+09:00",
+        "reopened_at": null,
+        "idempotency_key": "b86f87ca-c3fd-4e9c-958d-02183d9ca204"
+      },
+      {
+        "id": 28,
+        "todo_id": 55,
+        "completed_at": "2026-12-28T08:54:48.712+09:00",
+        "reopened_at": null,
+        "idempotency_key": "0b54346f-03ff-4944-bd34-43f74c1ad2f3"
+      },
+      {
+        "id": 29,
+        "todo_id": 41,
+        "completed_at": "2026-12-28T08:54:49.187+09:00",
+        "reopened_at": null,
+        "idempotency_key": "389ac1d8-6089-48f2-805f-209d7a83460d"
+      },
+      {
+        "id": 31,
+        "todo_id": 40,
+        "completed_at": "2026-12-28T08:54:49.362+09:00",
+        "reopened_at": null,
+        "idempotency_key": "34947964-7f34-40e7-8bbe-1d354c14dc51"
+      },
+      {
+        "id": 33,
+        "todo_id": 42,
+        "completed_at": "2026-12-28T08:54:49.584+09:00",
+        "reopened_at": null,
+        "idempotency_key": "0c7a2ac4-24a5-47fd-9f81-b39165db62ad"
+      },
+      {
+        "id": 35,
+        "todo_id": 45,
+        "completed_at": "2026-12-28T08:55:12.326+09:00",
+        "reopened_at": null,
+        "idempotency_key": "28a948bf-833f-4b20-a647-b269b573fcce"
+      },
+      {
+        "id": 36,
+        "todo_id": 56,
+        "completed_at": "2026-12-28T09:03:13.717+09:00",
+        "reopened_at": null,
+        "idempotency_key": "4d556901-01cb-40e2-846f-d27aff56dc5e"
+      },
+      {
+        "id": 37,
+        "todo_id": 58,
+        "completed_at": "2026-12-28T09:05:27.340+09:00",
+        "reopened_at": "2026-12-28T09:05:27.470+09:00",
+        "idempotency_key": "579daebf-86c1-497b-ad87-358762629afd"
+      },
+      {
+        "id": 40,
+        "todo_id": 60,
+        "completed_at": "2026-12-28T09:05:28.349+09:00",
+        "reopened_at": null,
+        "idempotency_key": "ebb7ab3d-dbc9-4a8f-bd59-f5cb1ac16904"
+      },
+      {
+        "id": 42,
+        "todo_id": 65,
+        "completed_at": "2026-12-28T09:05:28.377+09:00",
+        "reopened_at": null,
+        "idempotency_key": "df08b5e0-73f5-4787-9fdc-edf1cb58eba1"
+      },
+      {
+        "id": 43,
+        "todo_id": 73,
+        "completed_at": "2026-12-28T09:05:28.474+09:00",
+        "reopened_at": null,
+        "idempotency_key": "7cfa5442-f7d9-49fb-86f1-b0208d1600df"
+      },
+      {
+        "id": 44,
+        "todo_id": 66,
+        "completed_at": "2026-12-28T09:05:28.483+09:00",
+        "reopened_at": "2026-12-28T09:05:28.585+09:00",
+        "idempotency_key": "5d42ecb7-c443-4cdb-b6a5-b048f30f623c"
+      },
+      {
+        "id": 45,
+        "todo_id": 68,
+        "completed_at": "2026-12-28T09:05:28.783+09:00",
+        "reopened_at": null,
+        "idempotency_key": "040a7316-2f3c-4154-b60c-8285f2fb05f7"
+      },
+      {
+        "id": 46,
+        "todo_id": 61,
+        "completed_at": "2026-12-28T09:05:28.847+09:00",
+        "reopened_at": null,
+        "idempotency_key": "fd202a48-a01d-45de-a154-09d4a5a02867"
+      },
+      {
+        "id": 48,
+        "todo_id": 63,
+        "completed_at": "2026-12-28T09:05:29.264+09:00",
+        "reopened_at": null,
+        "idempotency_key": "f751b02d-d735-4517-b97c-8420b67b15ba"
+      },
+      {
+        "id": 50,
+        "todo_id": 64,
+        "completed_at": "2026-12-28T09:05:29.475+09:00",
+        "reopened_at": null,
+        "idempotency_key": "92babfdd-c995-4c05-b414-9e861c59bc23"
+      }
+    ]
+  }
+}
